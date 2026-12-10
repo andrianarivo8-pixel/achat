@@ -14,5 +14,6 @@ class DatabaseSeeder extends Seeder
     {
         $this->call('ParametresSeeder');
         $this->call('AuthentificationSeeder');
+        $this->call('ReferentielsSeeder');
     }
 }

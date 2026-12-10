@@ -39,3 +39,16 @@ $routes->group('admin', ['filter' => 'auth'], static function (RouteCollection $
 });
 
 $routes->get('/', 'Home::index', ['filter' => 'auth']);
+
+foreach (['unites', 'taux-tva', 'centres-cout', 'entrepots', 'articles', 'fournisseurs', 'clients'] as $typeReferentiel) {
+    $routes->group('referentiels/'.$typeReferentiel, ['filter' => 'permission:referentiel.consulter'], static function (RouteCollection $routes) use ($typeReferentiel): void {
+        $routes->get('/', 'ReferentielsController::index/'.$typeReferentiel);
+        $routes->get('nouveau', 'ReferentielsController::nouveau/'.$typeReferentiel, ['filter' => 'permission:referentiel.gerer']);
+        $routes->post('/', 'ReferentielsController::creer/'.$typeReferentiel, ['filter' => 'permission:referentiel.gerer']);
+        $routes->get('(:num)/modifier', 'ReferentielsController::modifier/'.$typeReferentiel.'/$1', ['filter' => 'permission:referentiel.gerer']);
+        $routes->post('(:num)/modifier', 'ReferentielsController::enregistrer/'.$typeReferentiel.'/$1', ['filter' => 'permission:referentiel.gerer']);
+        $routes->post('(:num)/basculer', 'ReferentielsController::basculer/'.$typeReferentiel.'/$1', ['filter' => 'permission:referentiel.gerer']);
+        $routes->post('(:num)/supprimer', 'ReferentielsController::supprimer/'.$typeReferentiel.'/$1', ['filter' => 'permission:referentiel.gerer']);
+        $routes->post('importer', 'ReferentielsController::importer/'.$typeReferentiel, ['filter' => 'permission:referentiel.importer']);
+    });
+}

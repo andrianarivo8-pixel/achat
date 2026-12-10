@@ -82,6 +82,14 @@ class Services extends BaseService
         return new \App\Services\SettingsService();
     }
 
+    public static function referentiels(bool $getShared = true): \App\Services\ReferentielService
+    {
+        if ($getShared) {
+            return static::getSharedInstance('referentiels');
+        }
+        return new \App\Services\ReferentielService(db_connect());
+    }
+
     public static function piecesJointes(bool $getShared = true): \App\Services\PiecesJointesService
     {
         if ($getShared) {

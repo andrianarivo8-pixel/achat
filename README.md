@@ -46,4 +46,15 @@ Depuis le dossier `achat-app`, démarrez le serveur de développement :
 php spark serve
 ```
 
-Ouvrez ensuite <http://localhost:8080> dans votre navigateur.
+Ouvrez ensuite [http://localhost:8080](http://localhost:8080) dans votre navigateur.
+
+Creer la base achat_test, puis pour migrer la base:
+
+```
+cd achat-app/
+
+php spark db:table --show
+php spark migrate
+php spark db:seed DatabaseSeeder
+php spark migrate:status
+```

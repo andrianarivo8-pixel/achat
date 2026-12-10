@@ -27,9 +27,7 @@
         : array_map(static fn ($role) => $role['code'], $utilisateurConnecte['roles']);
     $menu = [
         ['label' => 'Accueil', 'url' => site_url('/'), 'roles' => []],
-        ['label' => 'Achats', 'url' => site_url('achats'), 'roles' => ['ADMINISTRATEUR', 'DEMANDEUR', 'SERVICE_ACHAT', 'FINANCE', 'DG']],
-        ['label' => 'Ventes', 'url' => site_url('ventes'), 'roles' => ['ADMINISTRATEUR', 'COMMERCIAL']],
-        ['label' => 'Stock', 'url' => site_url('stock'), 'roles' => ['ADMINISTRATEUR', 'MAGASINIER', 'RESPONSABLE_STOCK']],
+        ['label' => 'Référentiels', 'url' => site_url('referentiels/articles'), 'roles' => ['ADMINISTRATEUR', 'SERVICE_ACHAT', 'COMMERCIAL', 'RESPONSABLE_STOCK']],
     ];
     ?>
     <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navigation principale">

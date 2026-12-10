@@ -43,6 +43,9 @@ class Permissions extends BaseConfig
         'reception.valider'             => 'Valider une réception',
         'fournisseur.consulter'         => 'Consulter les fournisseurs',
         'article.consulter'             => 'Consulter les articles',
+        'referentiel.consulter'         => 'Consulter les référentiels',
+        'referentiel.gerer'             => 'Gérer les référentiels',
+        'referentiel.importer'          => 'Importer les articles et fournisseurs',
 
         // Budget / factures fournisseurs / paiements
         'budget.consulter'              => 'Consulter les budgets',
@@ -98,6 +101,7 @@ class Permissions extends BaseConfig
                 'demande_achat.soumettre',
                 'stock.consulter',
                 'article.consulter',
+                'referentiel.consulter',
             ],
         ],
         'MAGASINIER' => [
@@ -112,6 +116,7 @@ class Permissions extends BaseConfig
                 'reception.gerer',
                 'inventaire.realiser',
                 'article.consulter',
+                'referentiel.consulter',
             ],
         ],
         'SERVICE_ACHAT' => [
@@ -131,6 +136,9 @@ class Permissions extends BaseConfig
                 'stock.consulter',
                 'facture_fournisseur.consulter',
                 'facture_fournisseur.saisir',
+                'referentiel.consulter',
+                'referentiel.gerer',
+                'referentiel.importer',
             ],
         ],
         'FINANCE' => [
@@ -175,6 +183,7 @@ class Permissions extends BaseConfig
                 'remise.demander',
                 'stock.consulter',
                 'article.consulter',
+                'referentiel.consulter',
             ],
         ],
         'RESPONSABLE_STOCK' => [
@@ -192,6 +201,7 @@ class Permissions extends BaseConfig
                 'inventaire.approuver',
                 'reception.consulter',
                 'article.consulter',
+                'referentiel.consulter',
             ],
         ],
         'ADMINISTRATEUR' => [
@@ -204,6 +214,9 @@ class Permissions extends BaseConfig
                 'parametres.gerer',
                 'audit.consulter',
                 'delegation.gerer',
+                'referentiel.consulter',
+                'referentiel.gerer',
+                'referentiel.importer',
             ],
         ],
     ];

@@ -76,6 +76,7 @@ CREATE TABLE centres_cout (
     code            VARCHAR(30) NOT NULL UNIQUE,
     nom             VARCHAR(150) NOT NULL,
     direction_id    INTEGER REFERENCES directions(id),
+    actif           BOOLEAN NOT NULL DEFAULT TRUE,
     cree_le         TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     modifie_le      TIMESTAMP,
     cree_par        INTEGER
@@ -98,6 +99,7 @@ CREATE TABLE unites (
     id              SERIAL PRIMARY KEY,
     code            VARCHAR(20) NOT NULL UNIQUE,
     libelle         VARCHAR(80) NOT NULL,
+    actif           BOOLEAN NOT NULL DEFAULT TRUE,
     cree_le         TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     modifie_le      TIMESTAMP,
     cree_par        INTEGER
@@ -109,6 +111,7 @@ CREATE TABLE taux_tva (
     taux            NUMERIC(5,2) NOT NULL,
     date_debut      DATE NOT NULL,
     date_fin        DATE,
+    actif           BOOLEAN NOT NULL DEFAULT TRUE,
     cree_le         TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     modifie_le      TIMESTAMP,
     cree_par        INTEGER
@@ -122,7 +125,7 @@ CREATE TABLE articles (
     unite_stock_id  INTEGER NOT NULL REFERENCES unites(id),
     taux_tva_id     INTEGER REFERENCES taux_tva(id),
     type            VARCHAR(20) NOT NULL CHECK (type IN ('MP', 'HORS_MP')),
-    stock_minimum   NUMERIC(18,3) DEFAULT 0,
+    stock_minimum   NUMERIC(18,3) NOT NULL DEFAULT 0 CHECK (stock_minimum >= 0),
     actif           BOOLEAN NOT NULL DEFAULT TRUE,
     cree_le         TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     modifie_le      TIMESTAMP,
@@ -155,6 +158,10 @@ SQL,
 CREATE TABLE fournisseurs (
     id              SERIAL PRIMARY KEY,
     nom             VARCHAR(200) NOT NULL,
+    code            VARCHAR(50),
+    courriel        VARCHAR(180),
+    telephone       VARCHAR(40),
+    adresse         TEXT,
     condition_paiement_id INTEGER REFERENCES conditions_paiement(id),
     actif           BOOLEAN NOT NULL DEFAULT TRUE,
     cree_le         TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -166,6 +173,10 @@ SQL,
 CREATE TABLE clients (
     id              SERIAL PRIMARY KEY,
     nom             VARCHAR(200) NOT NULL,
+    code            VARCHAR(50),
+    courriel        VARCHAR(180),
+    telephone       VARCHAR(40),
+    adresse         TEXT,
     condition_paiement_id INTEGER REFERENCES conditions_paiement(id),
     plafond_credit  NUMERIC(18,2) DEFAULT 0,
     actif           BOOLEAN NOT NULL DEFAULT TRUE,
@@ -173,6 +184,18 @@ CREATE TABLE clients (
     modifie_le      TIMESTAMP,
     cree_par        INTEGER
 );
+SQL,
+        <<<'SQL'
+CREATE UNIQUE INDEX fournisseurs_code_unique ON fournisseurs (LOWER(code)) WHERE code IS NOT NULL;
+SQL,
+        <<<'SQL'
+CREATE UNIQUE INDEX clients_code_unique ON clients (LOWER(code)) WHERE code IS NOT NULL;
+SQL,
+        <<<'SQL'
+CREATE UNIQUE INDEX articles_code_unique ON articles (LOWER(code));
+SQL,
+        <<<'SQL'
+ALTER TABLE taux_tva ADD CONSTRAINT taux_tva_valide CHECK (taux >= 0 AND taux <= 100 AND (date_fin IS NULL OR date_fin >= date_debut));
 SQL,
         <<<'SQL'
 CREATE TABLE modes_paiement (

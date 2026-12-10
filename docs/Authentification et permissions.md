@@ -12,15 +12,15 @@ L'équivalent « departments » de la todo correspond à la table `directions`.
 
 ## Composants
 
-| Élément | Rôle |
-| --- | --- |
-| `Config/Auth.php` | Politique de mot de passe, durées de session, verrouillage |
-| `Config/Permissions.php` | Catalogue des permissions et affectation aux 8 rôles |
-| `Services/AuthService.php` | Connexion, déconnexion, session, mot de passe |
-| `Services/AuthorizationService.php` | `can()`, `exiger()`, séparation des tâches, délégations |
-| `Services/DelegationService.php` | Création / suppression / consultation des délégations |
-| `Filters/PermissionFilter.php` | Filtres `auth` et `permission:<code>` |
-| `Database/Seeds/AuthentificationSeeder.php` | 8 rôles, permissions, compte admin |
+| Élément                                     | Rôle                                                           |
+| --------------------------------------------- | --------------------------------------------------------------- |
+| `Config/Auth.php`                           | Politique de mot de passe, durées de session, verrouillage     |
+| `Config/Permissions.php`                    | Catalogue des permissions et affectation aux 8 rôles           |
+| `Services/AuthService.php`                  | Connexion, déconnexion, session, mot de passe                  |
+| `Services/AuthorizationService.php`         | `can()`, `exiger()`, séparation des tâches, délégations |
+| `Services/DelegationService.php`            | Création / suppression / consultation des délégations        |
+| `Filters/PermissionFilter.php`              | Filtres `auth` et `permission:<code>`                       |
+| `Database/Seeds/AuthentificationSeeder.php` | 8 rôles, permissions, compte admin                             |
 
 ## Politique appliquée
 
