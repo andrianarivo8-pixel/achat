@@ -74,3 +74,14 @@ $routes->group('achats/demandes', ['filter' => 'permission:demande_achat.consult
     $routes->post('(:num)/transmettre', 'PurchaseRequestsController::transmettre/$1', ['filter' => 'permission:demande_achat.dispatcher']);
     $routes->post('dispatcher', 'PurchaseRequestsController::dispatcher', ['filter' => 'permission:demande_achat.dispatcher']);
 });
+
+$routes->group('achats/offres', ['filter' => 'permission:offre.consulter'], static function (RouteCollection $routes): void {
+    $routes->get('/', 'SupplierQuotesController::index');
+    $routes->get('nouveau', 'SupplierQuotesController::nouveau', ['filter' => 'permission:offre.gerer']);
+    $routes->post('/', 'SupplierQuotesController::creer', ['filter' => 'permission:offre.gerer']);
+    $routes->post('(:num)/proposer', 'SupplierQuotesController::proposer/$1', ['filter' => 'permission:offre.gerer']);
+    $routes->post('(:num)/choisir', 'SupplierQuotesController::choisir/$1', ['filter' => 'permission:offre.gerer']);
+    $routes->post('(:num)/derogation', 'SupplierQuotesController::derogation/$1', ['filter' => 'permission:offre.gerer']);
+    $routes->post('(:num)/disponibilite', 'SupplierQuotesController::confirmer/$1', ['filter' => 'permission:offre.gerer']);
+    $routes->post('(:num)/derogation/(:num)/approuver', 'SupplierQuotesController::approuverDerogation/$1/$2', ['filter' => 'auth']);
+});

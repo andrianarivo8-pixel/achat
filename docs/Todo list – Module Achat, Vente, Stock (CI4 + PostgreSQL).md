@@ -201,25 +201,25 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ## M7 – Achats 2 : consultation et offres fournisseurs
 
-☐ M7.1 BD + MOD : `supplier_quotes` (DA liée, fournisseur, prix, délai de livraison, conditions de paiement, pro-forma joint, statut) et `supplier_quote_lines`
+[x] M7.1 BD + MOD : `supplier_quotes` (DA liée, fournisseur, prix, délai de livraison, conditions de paiement, pro-forma joint, statut) et `supplier_quote_lines`
 
-☐ M7.2 SVC saisie d'une offre avec pièce jointe pro-forma ; une seule offre par fournisseur et par DA
+[x] M7.2 SVC saisie d'une offre avec pièce jointe pro-forma ; une seule offre par fournisseur et par DA
 
-☐ M7.3 SVC contrôle du minimum de 3 offres (RG-A3) ; sinon bloquer le passage à l'approbation sauf dérogation motivée
+[x] M7.3 SVC contrôle du minimum de 3 offres (RG-A3) ; sinon bloquer le passage à l'approbation sauf dérogation motivée
 
-☐ M7.4 SVC dérogation « moins de 3 offres » : demande motivée, approbation Finance ou DG
+[x] M7.4 SVC dérogation « moins de 3 offres » : demande motivée, approbation Finance ou DG
 
-☐ M7.5 SVC comparateur : prix total, écart avec la moins chère, meilleur délai, conditions de paiement
+[x] M7.5 SVC comparateur : prix total, écart avec la moins chère, meilleur délai, conditions de paiement
 
-☐ M7.6 SVC proposition automatique de l'offre la moins chère (RG-A4) ; choix d'une autre offre = motif obligatoire
+[x] M7.6 SVC proposition automatique de l'offre la moins chère (RG-A4) ; choix d'une autre offre = motif obligatoire
 
-☐ M7.7 SVC calcul des écarts de prix et de délai par rapport aux seuils (RG-A5) ; marquer « arbitrage DG requis »
+[x] M7.7 SVC calcul des écarts de prix et de délai par rapport aux seuils (RG-A5) ; marquer « arbitrage DG requis »
 
-☐ M7.8 SVC validation de disponibilité avec le demandeur (Service Achat confirme)
+[x] M7.8 SVC validation de disponibilité avec le demandeur (Service Achat confirme)
 
-☐ M7.9 VUE : écran comparateur des offres (tableau côte à côte, offre proposée mise en évidence, écarts colorés)
+[x] M7.9 VUE : écran comparateur des offres (tableau côte à côte, offre proposée mise en évidence, écarts colorés)
 
-☐ M7.10 TST : exemple 100 unités à 10 000 Ar contre 9 500 Ar avec délai plus long ; offre unique sans dérogation refusée ; changement de choix sans motif refusé
+[x] M7.10 TST : exemple 100 unités à 10 000 Ar contre 9 500 Ar avec délai plus long ; offre unique sans dérogation refusée ; changement de choix sans motif refusé
 
 ## M8 – Achats 3 : approbation
 

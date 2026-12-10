@@ -36,6 +36,14 @@ class Parametres extends BaseConfig
                 ],
             ],
         ],
+        'consultation_fournisseurs' => [
+            'libelle' => 'Consultation fournisseurs',
+            'description' => 'Écarts déclenchant un arbitrage DG.',
+            'parametres' => [
+                'ecart_offre_prix_pct_dg' => ['libelle' => 'Écart de prix arbitrage DG (%)', 'type' => 'decimal', 'min' => 0, 'max' => 100, 'defaut' => '10'],
+                'ecart_offre_delai_jours_dg' => ['libelle' => 'Écart de délai arbitrage DG (jours)', 'type' => 'entier', 'min' => 0, 'max' => 365, 'defaut' => '15'],
+            ],
+        ],
         'facturation' => [
             'libelle'     => 'Tolérances de facture',
             'description' => 'Écarts acceptés entre la commande, la réception et la facture fournisseur.',

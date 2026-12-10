@@ -157,7 +157,11 @@ Avec un rôle sans permission : accès et actions refusés (`403`). Vérifier hi
 
 ## M7 — Offres fournisseurs
 
-Avec Achat : saisir trois offres, joindre une pro-forma, comparer prix/délai. Tester offre unique, dérogation et changement sans motif.
+Depuis la fiche DA, cliquer **Offres fournisseurs**. Avec Achat : saisir une offre avec fournisseur, lignes, prix, délai et pro-forma. Un même fournisseur ne peut être saisi deux fois pour la même DA.
+
+Saisir trois offres puis vérifier le comparateur : total HT, écart, délai, offre la moins chère proposée. Choisir une autre offre sans motif : refus. Avec moins de trois offres : choix bloqué jusqu'à dérogation motivée approuvée par Finance ou DG.
+
+Vérifier disponibilité, offres retenue/écartée et drapeau arbitrage DG. Cas de référence : 100 × 10 000 Ar contre 100 × 9 500 Ar avec délai plus long.
 
 ## M8 — Approbation
 

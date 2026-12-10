@@ -102,6 +102,12 @@ class Services extends BaseService
         return new \App\Services\PurchaseRequestService(db_connect());
     }
 
+    public static function offres(bool $getShared = true): \App\Services\SupplierQuoteService
+    {
+        if ($getShared) return static::getSharedInstance('offres');
+        return new \App\Services\SupplierQuoteService(db_connect());
+    }
+
     public static function piecesJointes(bool $getShared = true): \App\Services\PiecesJointesService
     {
         if ($getShared) {
