@@ -38,16 +38,17 @@
 # database.default.DBPrefix =
 # database.default.port = 3306
 
-# If you use MySQLi as tests, first update the values of Config\Database::$tests.
-# database.tests.hostname = localhost
-# database.tests.database = ci4_test
-# database.tests.username = root
-# database.tests.password = root
-# database.tests.DBDriver = MySQLi
+# Base PostgreSQL distincte dédiée aux tests automatisés.
+# Créer achat_test au préalable, puis définir le mot de passe de test localement.
+# database.tests.hostname = 127.0.0.1
+# database.tests.database = achat_test
+# database.tests.username = postgres
+# database.tests.password =
+# database.tests.DBDriver = Postgre
+# database.tests.schema = public
 # database.tests.DBPrefix =
-# database.tests.charset = utf8mb4
-# database.tests.DBCollat = utf8mb4_general_ci
-# database.tests.port = 3306
+# database.tests.charset = utf8
+# database.tests.port = 5432
 
 # database.default.hostname = localhost
 # database.default.database = nom_de_votre_base

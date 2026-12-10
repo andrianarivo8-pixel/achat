@@ -38,6 +38,7 @@
         "sort-packages": true
     },
     "scripts": {
-        "test": "phpunit"
+        "test": "phpunit -c phpunit.dist.xml",
+        "db:reset-tests": "php spark migrate:refresh -g tests"
     }
 }
