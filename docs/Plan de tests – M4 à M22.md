@@ -183,7 +183,15 @@ Compte **FINANCE** ou **DG** : menu **Achats → Bons de commande**. Résultat a
 
 ## M10 — Réception
 
-Avec Magasinier : réception totale, partielle, sur-livraison, rejet qualité et quarantaine. Vérifier les mouvements acceptés.
+Compte **MAGASINIER** : menu **Achats → Réceptions fournisseur**. Sur un BC `ENVOYE`, cliquer **Nouvelle réception**, saisir le BL puis les quantités reçues, acceptées et refusées.
+
+Cas nominal : BC 100, reçu 60 dont 5 refusés avec motif. Résultat attendu : réception brouillon puis validée, stock augmenté de 55 seulement, refus 5 tracés, reliquat BC 45 et statut `PARTIELLEMENT_RECU`.
+
+Saisir une quantité acceptée supérieure au reliquat ou à la tolérance de sur-livraison. Résultat attendu : validation refusée, aucun mouvement créé. Saisir accepté + refusé différent du reçu. Résultat attendu : enregistrement refusé.
+
+Cliquer deux fois sur **Valider la réception**. Résultat attendu : un seul mouvement d’entrée et un seul cumul accepté. Après validation, modifier est impossible ; utiliser **Contre-passer** avec un motif. Résultat attendu : mouvement inverse et correction tracée.
+
+Compte **DEMANDEUR** ou **FINANCE** : tenter d’ouvrir la saisie. Résultat attendu : accès refusé. Compte **MAGASINIER** : imprimer le bon de réception depuis la fiche.
 
 ## M11 — Facture fournisseur
 

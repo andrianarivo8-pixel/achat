@@ -117,6 +117,7 @@ class Permissions extends BaseConfig
                 'demande_achat.dispatcher',
                 'reception.consulter',
                 'reception.gerer',
+                'reception.valider',
                 'inventaire.realiser',
                 'article.consulter',
                 'referentiel.consulter',

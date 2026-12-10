@@ -263,25 +263,25 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ## M10 – Achats 5 : réception et contrôle qualité
 
-☐ M10.1 BD + MOD : `goods_receipts` (BC, bon de livraison fournisseur, date, magasinier, statut), `receipt_lines` (réf. `purchase_order_line`, `qty_received`, `qty_accepted`, `qty_rejected`, motif de refus), `quality_rejections`
+[x] M10.1 BD + MOD : `goods_receipts` (BC, bon de livraison fournisseur, date, magasinier, statut), `receipt_lines` (réf. `purchase_order_line`, `qty_received`, `qty_accepted`, `qty_rejected`, motif de refus), `quality_rejections`
 
-☐ M10.2 Contraintes : `qty_accepted + qty_rejected = qty_received` ; cumul accepté ≤ commandé (+ tolérance de sur-livraison)
+[x] M10.2 Contraintes : `qty_accepted + qty_rejected = qty_received` ; cumul accepté ≤ commandé (+ tolérance de sur-livraison)
 
-☐ M10.3 SVC saisie de réception en BROUILLON (comparer BC, BL fournisseur, quantités physiques)
+[x] M10.3 SVC saisie de réception en BROUILLON (comparer BC, BL fournisseur, quantités physiques)
 
-☐ M10.4 SVC validation de réception (irréversible) : une transaction qui verrouille la réception, crée les mouvements d'entrée pour la quantité acceptée seulement, met à jour le CMUP et le cumul du BC
+[x] M10.4 SVC validation de réception (irréversible) : une transaction qui verrouille la réception, crée les mouvements d'entrée pour la quantité acceptée seulement, met à jour le CMUP et le cumul du BC
 
-☐ M10.5 Idempotence (RG-R5) : un second clic ou une requête simultanée ne crée aucun second mouvement (contrainte d'unicité + vérification de statut sous verrou)
+[x] M10.5 Idempotence (RG-R5) : un second clic ou une requête simultanée ne crée aucun second mouvement (contrainte d'unicité + vérification de statut sous verrou)
 
-☐ M10.6 SVC quarantaine activée en V1 : quantités en contrôle qualité indisponibles ; libération ou rejet après contrôle avec motif, retour fournisseur si rejet
+☐ M10.6 SVC quarantaine activée en V1 : quantités en contrôle qualité indisponibles ; libération ou rejet après contrôle avec motif, retour fournisseur si rejet (à compléter avec la libération qualité séparée)
 
-☐ M10.7 SVC calcul et affichage du reliquat (RG-R4) ; clôture du reliquat motivée
+[x] M10.7 SVC calcul et affichage du reliquat (RG-R4) ; clôture du reliquat motivée
 
-☐ M10.8 SVC correction d'une réception validée par contre-passation, jamais par modification
+[x] M10.8 SVC correction d'une réception validée par contre-passation, jamais par modification
 
-☐ M10.9 VUE : écran de réception ligne par ligne (reçu / accepté / refusé), bon de réception PDF
+[x] M10.9 VUE : écran de réception ligne par ligne (reçu / accepté / refusé), impression du bon de réception
 
-☐ M10.10 TST : exemple BC 100, reçu 60 dont 5 refusés → stock +55, reliquat 45 ; sur-livraison refusée ; double validation ne double pas le stock ; réception sans droit refusée
+[x] M10.10 TST : exemple BC 100, reçu 60 dont 5 refusés → stock +55, reliquat 45 ; sur-livraison refusée ; double validation ne double pas le stock ; réception sans droit refusée
 
 ## M11 – Achats 6 : facture fournisseur et rapprochement à 3 pièces
 

@@ -103,3 +103,12 @@ $routes->group('achats/bons-commande', ['filter' => 'permission:bon_commande.con
     $routes->post('ligne/(:num)/modifier', 'PurchaseOrdersController::modifierLigne/$1', ['filter' => 'permission:bon_commande.creer']);
     $routes->post('(:num)/recalculer', 'PurchaseOrdersController::recalculer/$1', ['filter' => 'permission:bon_commande.consulter']);
 });
+
+$routes->group('achats/receptions', ['filter' => 'permission:reception.consulter'], static function (RouteCollection $routes): void {
+    $routes->get('/', 'ReceptionsController::index');
+    $routes->get('nouveau', 'ReceptionsController::nouveau', ['filter' => 'permission:reception.gerer']);
+    $routes->post('/', 'ReceptionsController::creer', ['filter' => 'permission:reception.gerer']);
+    $routes->get('(:num)', 'ReceptionsController::afficher/$1');
+    $routes->post('(:num)/valider', 'ReceptionsController::valider/$1', ['filter' => 'permission:reception.gerer']);
+    $routes->post('(:num)/corriger', 'ReceptionsController::corriger/$1', ['filter' => 'permission:reception.gerer']);
+});

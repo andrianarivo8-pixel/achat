@@ -94,6 +94,12 @@ class Services extends BaseService
         return new \App\Services\PurchaseOrderService();
     }
 
+    public static function receptions(bool $getShared = true): \App\Services\ReceptionService
+    {
+        if ($getShared) return static::getSharedInstance('receptions');
+        return new \App\Services\ReceptionService();
+    }
+
     public static function referentiels(bool $getShared = true): \App\Services\ReferentielService
     {
         if ($getShared) {
