@@ -1,0 +1,5 @@
+<?= $this->extend('layouts/main') ?><?= $this->section('content') ?>
+<div class="d-flex justify-content-between mb-3"><h1>Demandes d’achat</h1><?php if ($peutCreer): ?><a class="btn btn-primary" href="<?= site_url('achats/demandes/nouveau') ?>">Nouvelle DA</a><?php endif ?></div>
+<?php if (session('success')): ?><div class="alert alert-success"><?= esc(session('success')) ?></div><?php endif ?><?php if (session('error')): ?><div class="alert alert-danger"><?= esc(session('error')) ?></div><?php endif ?>
+<table class="table table-striped"><thead><tr><th>Numéro</th><th>Demandeur</th><th>Statut</th><th>Date souhaitée</th><th></th></tr></thead><tbody><?php foreach($demandes as $d): ?><tr><td><?= esc($d['numero']) ?></td><td><?= esc($d['demandeur_id']) ?></td><td><?= esc($d['statut']) ?></td><td><?= esc($d['date_souhaitee'] ?? '') ?></td><td><a class="btn btn-sm btn-outline-primary" href="<?= site_url('achats/demandes/'.$d['id']) ?>">Ouvrir</a></td></tr><?php endforeach ?></tbody></table>
+<?= $this->endSection() ?>

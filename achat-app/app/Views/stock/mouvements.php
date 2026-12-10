@@ -1,6 +1,6 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('content') ?>
-<div class="d-flex justify-content-between align-items-center mb-3"><h1>Historique des mouvements</h1><a class="btn btn-primary" href="<?= site_url('stock/mouvement/nouveau') ?>">Nouveau mouvement</a></div>
+<div class="d-flex justify-content-between align-items-center mb-3"><h1>Historique des mouvements</h1><?php if (service('authorization')->can(service('auth')->utilisateur(), 'stock.sortie')): ?><a class="btn btn-primary" href="<?= site_url('stock/mouvement/nouveau') ?>">Nouveau mouvement</a><?php endif ?></div>
 <form class="mb-3"><div class="input-group"><input class="form-control" name="type_mouvement" placeholder="Type : ENTREE, SORTIE..." value="<?= esc((string) service('request')->getGet('type_mouvement')) ?>"><button class="btn btn-outline-secondary">Filtrer</button></div></form>
 <div class="table-responsive"><table class="table table-striped"><thead><tr><th>#</th><th>Article</th><th>Entrepôt</th><th>Type</th><th>Quantité</th><th>Coût</th><th>Origine</th><th>Date</th></tr></thead><tbody><?php foreach ($mouvements as $m): ?><tr><td><?= esc($m['id']) ?></td><td><?= esc($m['article_code'].' — '.$m['article_libelle']) ?></td><td><?= esc($m['entrepot_code']) ?></td><td><?= esc($m['type_mouvement']) ?></td><td><?= esc($m['quantite']) ?></td><td><?= esc($m['cout_unitaire']) ?></td><td><?= esc(($m['type_document_origine'] ?? '').' '.($m['document_origine_id'] ?? '')) ?></td><td><?= esc($m['cree_le']) ?></td></tr><?php endforeach ?></tbody></table></div>
 <?= $this->endSection() ?>

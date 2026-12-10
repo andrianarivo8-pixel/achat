@@ -177,27 +177,27 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ## M6 – Achats 1 : demande d'achat (DA)
 
-☐ M6.1 BD + MOD : `purchase_requests` (numéro, demandeur, département, centre de coût, date souhaitée, justification, direction réceptionnaire, statut) et `purchase_request_lines` (article ou libellé libre, quantité, unité)
+[x] M6.1 BD + MOD : `purchase_requests` (numéro, demandeur, département, centre de coût, date souhaitée, justification, direction réceptionnaire, statut) et `purchase_request_lines` (article ou libellé libre, quantité, unité)
 
-☐ M6.2 SVC création et modification d'une DA en BROUILLON uniquement
+[x] M6.2 SVC création et modification d'une DA en BROUILLON uniquement
 
-☐ M6.3 SVC validation avant soumission (RG-A1) : centre de coût, quantité > 0, justification, au moins une ligne
+[x] M6.3 SVC validation avant soumission (RG-A1) : centre de coût, quantité > 0, justification, au moins une ligne
 
-☐ M6.4 SVC soumission : BROUILLON → SOUMIS, numéro attribué, notification au magasinier
+[x] M6.4 SVC soumission : BROUILLON → SOUMIS, numéro attribué, notification au magasinier
 
-☐ M6.5 SVC consultation du stock par le magasinier : afficher le disponible pour chaque ligne
+[x] M6.5 SVC consultation du stock par le magasinier : afficher le disponible pour chaque ligne
 
-☐ M6.6 SVC dispatch interne (RG-A2) : si stock suffisant, sortie de stock vers l'utilisateur liée à la DA, et la DA est close sans achat
+[x] M6.6 SVC dispatch interne (RG-A2) : si stock suffisant, sortie de stock vers l'utilisateur liée à la DA, et la DA est close sans achat
 
-☐ M6.7 SVC dispatch partiel : la partie en stock est servie, le reste continue vers l'achat
+[x] M6.7 SVC dispatch partiel : la partie en stock est servie, le reste continue vers l'achat
 
-☐ M6.8 SVC annulation de DA avant COMMANDE avec motif
+[x] M6.8 SVC annulation de DA avant COMMANDE avec motif
 
-☐ M6.9 VUE : « Mes DA », formulaire de DA (ajout/suppression de lignes), fiche DA avec historique
+[x] M6.9 VUE : « Mes DA », formulaire de DA (ajout/suppression de lignes), fiche DA avec historique
 
-☐ M6.10 VUE magasinier : liste « DA à vérifier en stock » avec bouton Dispatcher / Transmettre au Service Achat
+[x] M6.10 VUE magasinier : liste « DA à vérifier en stock » avec bouton Dispatcher / Transmettre au Service Achat
 
-☐ M6.11 TST : DA incomplète refusée ; DA soumise non modifiable ; dispatch crée bien une sortie de stock tracée ; un demandeur ne voit que ses DA
+[x] M6.11 TST : DA incomplète refusée ; DA soumise non modifiable ; dispatch crée bien une sortie de stock tracée ; un demandeur ne voit que ses DA
 
 ## M7 – Achats 2 : consultation et offres fournisseurs
 

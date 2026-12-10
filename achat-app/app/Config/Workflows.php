@@ -29,6 +29,7 @@ class Workflows extends BaseConfig
             'REJETEE',
             'COMMANDE',
             'ANNULEE',
+            'SERVIE',
         ],
         'offre_fournisseur' => [
             'SAISIE',
@@ -105,12 +106,13 @@ class Workflows extends BaseConfig
         'demande_achat' => [
             'BROUILLON'       => ['SOUMIS', 'ANNULEE'],
             // Retour pour correction : motif obligatoire (RG-A8).
-            'SOUMIS'          => ['EN_CONSULTATION', 'APPROUVE', 'REJETEE', 'BROUILLON', 'ANNULEE'],
-            'EN_CONSULTATION' => ['APPROUVE', 'REJETEE', 'BROUILLON', 'ANNULEE'],
+            'SOUMIS'          => ['EN_CONSULTATION', 'APPROUVE', 'REJETEE', 'BROUILLON', 'ANNULEE', 'SERVIE'],
+            'EN_CONSULTATION' => ['APPROUVE', 'REJETEE', 'BROUILLON', 'ANNULEE', 'SERVIE'],
             'APPROUVE'        => ['COMMANDE', 'ANNULEE'],
             'REJETEE'         => [],
             'COMMANDE'        => [],
             'ANNULEE'         => [],
+            'SERVIE'          => [],
         ],
         'offre_fournisseur' => [
             'SAISIE'  => ['RETENUE', 'ECARTEE'],
@@ -207,6 +209,7 @@ class Workflows extends BaseConfig
         'REJETEE'              => 'Rejetée',
         'COMMANDE'             => 'Commandée',
         'ANNULEE'              => 'Annulée',
+        'SERVIE'               => 'Servie en interne',
         'SAISIE'               => 'Saisie',
         'RETENUE'              => 'Retenue',
         'ECARTEE'              => 'Écartée',

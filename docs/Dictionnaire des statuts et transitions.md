@@ -38,6 +38,7 @@ Cycle : `BROUILLON → SOUMIS → (EN_CONSULTATION) → APPROUVE ou REJETEE → 
 | `REJETEE`            | Rejetée           | Terminal                  |
 | `COMMANDE`           | Commandée         | Terminal                  |
 | `ANNULEE`            | Annulée           | Terminal                  |
+| `SERVIE`             | Servie en interne | Terminal après dispatch complet |
 
 | De                  | Vers                                   | Condition                                  |
 | ------------------- | -------------------------------------- | ------------------------------------------ |
@@ -48,6 +49,7 @@ Cycle : `BROUILLON → SOUMIS → (EN_CONSULTATION) → APPROUVE ou REJETEE → 
 | `REJETEE`            | –                                      | Terminal                                   |
 | `COMMANDE`           | –                                      | Terminal                                   |
 | `ANNULEE`            | –                                      | Terminal                                   |
+| `SERVIE`             | –                                      | Terminal                                   |
 
 ## Offre fournisseur
 

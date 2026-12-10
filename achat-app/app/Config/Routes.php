@@ -60,3 +60,17 @@ $routes->group('stock', ['filter' => 'permission:stock.consulter'], static funct
     $routes->post('mouvements', 'StockController::enregistrer', ['filter' => 'permission:stock.sortie']);
     $routes->post('mouvements/(:num)/contrepasser', 'StockController::contrepasser/$1', ['filter' => 'permission:stock.sortie']);
 });
+
+$routes->group('achats/demandes', ['filter' => 'permission:demande_achat.consulter'], static function (RouteCollection $routes): void {
+    $routes->get('/', 'PurchaseRequestsController::index');
+    $routes->get('nouveau', 'PurchaseRequestsController::nouveau', ['filter' => 'permission:demande_achat.creer']);
+    $routes->post('/', 'PurchaseRequestsController::creer', ['filter' => 'permission:demande_achat.creer']);
+    $routes->get('stock', 'PurchaseRequestsController::stock', ['filter' => 'permission:demande_achat.dispatcher']);
+    $routes->get('(:num)', 'PurchaseRequestsController::afficher/$1');
+    $routes->get('(:num)/modifier', 'PurchaseRequestsController::modifier/$1', ['filter' => 'permission:demande_achat.creer']);
+    $routes->post('(:num)/modifier', 'PurchaseRequestsController::enregistrer/$1', ['filter' => 'permission:demande_achat.creer']);
+    $routes->post('(:num)/soumettre', 'PurchaseRequestsController::soumettre/$1', ['filter' => 'permission:demande_achat.soumettre']);
+    $routes->post('(:num)/annuler', 'PurchaseRequestsController::annuler/$1', ['filter' => 'permission:demande_achat.creer']);
+    $routes->post('(:num)/transmettre', 'PurchaseRequestsController::transmettre/$1', ['filter' => 'permission:demande_achat.dispatcher']);
+    $routes->post('dispatcher', 'PurchaseRequestsController::dispatcher', ['filter' => 'permission:demande_achat.dispatcher']);
+});

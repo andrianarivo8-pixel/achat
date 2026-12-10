@@ -147,9 +147,13 @@ Attendu : cohérence solde = somme des mouvements.
 
 ## M6 — Demandes d'achat
 
-Avec Demandeur : créer, compléter et soumettre une DA. Tester DA incomplète, verrouillage, annulation et visibilité personnelle.
+Pages : `/achats/demandes`, `/achats/demandes/nouveau`, `/achats/demandes/stock`.
 
-Avec Magasinier : tester stock, dispatch total, dispatch partiel et transmission à Achat.
+Avec Demandeur : créer une DA brouillon avec centre, justification et ligne ; modifier puis soumettre. Attendu : numéro `DA-année-xxxx`, statut `SOUMIS`. Tester sans centre, justification ou ligne : refus. Modifier après soumission : refus. Annuler avec motif : `ANNULEE`. Vérifier que le demandeur ne voit que ses DA.
+
+Avec Magasinier : ouvrir `/achats/demandes/stock`, vérifier le disponible, dispatcher tout le stock (`SERVIE`), dispatcher partiellement (reliquat conservé), tester le stock insuffisant et transmettre au Service Achat.
+
+Avec un rôle sans permission : accès et actions refusés (`403`). Vérifier historique et audit après soumission, dispatch et annulation.
 
 ## M7 — Offres fournisseurs
 
