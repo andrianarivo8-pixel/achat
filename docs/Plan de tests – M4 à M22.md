@@ -171,7 +171,15 @@ Avec **Finance**, choisir la priorité disponibilité ou paiement. Avec **DG**, 
 
 ## M9 — Bon de commande
 
-Avec Achat : générer depuis une DA approuvée, envoyer, modifier hors tolérance, annuler sans réception et vérifier les statuts.
+Compte **DEMANDEUR** : ouvrir une DA non approuvée. Résultat attendu : le bouton **Créer le BC** n’apparaît pas et toute tentative est refusée.
+
+Compte **SERVICE_ACHAT** : ouvrir une DA approuvée avec une offre retenue, cliquer **Créer le BC**, choisir une direction ou un entrepôt, puis enregistrer. Résultat attendu : BC `BROUILLON`, numéro `BC-année-xxxx`, fournisseur et prix copiés de l’offre retenue.
+
+Sur le BC brouillon, cliquer **Envoyer**. Résultat attendu : BC `ENVOYE` et DA `COMMANDE`. Cliquer **Exporter / imprimer PDF** : la fenêtre d’impression du navigateur s’ouvre avec les lignes et reliquats.
+
+Annuler un BC brouillon ou envoyé avec **SERVICE_ACHAT** et un motif. Résultat attendu : BC `ANNULE`. Après une réception acceptée, l’annulation est refusée. Cliquer **Recalculer le statut** : aucune réception → `ENVOYE`, réception partielle → `PARTIELLEMENT_RECU`, quantité entièrement acceptée → `RECU`.
+
+Compte **FINANCE** ou **DG** : menu **Achats → Bons de commande**. Résultat attendu : consultation autorisée, création et envoi non disponibles.
 
 ## M10 — Réception
 

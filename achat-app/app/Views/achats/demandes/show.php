@@ -9,6 +9,7 @@
 </tbody></table>
 <div class="d-flex gap-2">
 <?php if (service('authorization')->can(service('auth')->utilisateur(), 'offre.consulter')): ?><a class="btn btn-outline-secondary" href="<?= site_url('achats/offres?da_id='.$demande['id']) ?>">Offres fournisseurs</a><?php endif ?>
+<?php if ($demande['statut'] === 'APPROUVE' && service('authorization')->can(service('auth')->utilisateur(), 'bon_commande.creer')): ?><a class="btn btn-success" href="<?= site_url('achats/bons-commande/nouveau?da_id='.$demande['id']) ?>">Créer le BC</a><?php endif ?>
 <?php if ($demande['statut'] === 'BROUILLON'): ?><a class="btn btn-outline-primary" href="<?= site_url('achats/demandes/'.$demande['id'].'/modifier') ?>">Modifier</a><form method="post" action="<?= site_url('achats/demandes/'.$demande['id'].'/soumettre') ?>"><?= csrf_field() ?><button class="btn btn-primary">Soumettre</button></form><?php endif ?>
 <?php if (! in_array($demande['statut'], ['COMMANDE','ANNULEE','REJETEE','SERVIE'], true)): ?><form method="post" action="<?= site_url('achats/demandes/'.$demande['id'].'/annuler') ?>"><?= csrf_field() ?><input type="hidden" name="motif" value="Annulation demandée"><button class="btn btn-outline-danger">Annuler</button></form><?php endif ?>
 </div>

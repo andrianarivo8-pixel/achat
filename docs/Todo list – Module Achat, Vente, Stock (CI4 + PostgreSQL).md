@@ -243,23 +243,23 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ## M9 – Achats 4 : bon de commande (BC)
 
-☐ M9.1 BD + MOD : `purchase_orders` (numéro, fournisseur, DA liée, direction/entrepôt réceptionnaire, conditions, statut) et `purchase_order_lines` (prix, quantité commandée, taux de TVA figé, quantité cumulée acceptée)
+[x] M9.1 BD + MOD : `purchase_orders` (numéro, fournisseur, DA liée, direction/entrepôt réceptionnaire, conditions, statut) et `purchase_order_lines` (prix, quantité commandée, taux de TVA figé, quantité cumulée acceptée)
 
-☐ M9.2 SVC génération du BC à partir des lignes de DA approuvées uniquement (RG-A9) ; copie des prix de l'offre retenue
+[x] M9.2 SVC génération du BC à partir des lignes de DA approuvées uniquement (RG-A9) ; copie des prix de l'offre retenue
 
-☐ M9.3 SVC choix de la direction ou de l'entrepôt réceptionnaire
+[x] M9.3 SVC choix de la direction ou de l'entrepôt réceptionnaire
 
-☐ M9.4 SVC passage BROUILLON → ENVOYE ; DA passe à COMMANDE
+[x] M9.4 SVC passage BROUILLON → ENVOYE ; DA passe à COMMANDE
 
-☐ M9.5 SVC modification d'un BC : si prix ou quantité hors tolérance, retour en approbation
+[x] M9.5 SVC modification d'un BC : si prix ou quantité hors tolérance, retour en approbation
 
-☐ M9.6 SVC annulation (seulement si aucune réception) et clôture manuelle du reliquat avec motif
+[x] M9.6 SVC annulation (seulement si aucune réception) et clôture manuelle du reliquat avec motif
 
-☐ M9.7 SVC calcul automatique du statut : PARTIELLEMENT\_RECU, RECU, CLOTURE selon les réceptions
+[x] M9.7 SVC calcul automatique du statut : PARTIELLEMENT\_RECU, RECU, CLOTURE selon les réceptions
 
-☐ M9.8 VUE : liste et fiche BC avec avancement des réceptions et reliquats ; export PDF du BC
+[x] M9.8 VUE : liste et fiche BC avec avancement des réceptions et reliquats ; impression PDF du BC
 
-☐ M9.9 TST : BC impossible depuis une DA non approuvée ; annulation refusée après réception ; statut recalculé après chaque réception
+[x] M9.9 TST : BC impossible depuis une DA non approuvée ; annulation refusée après réception ; statut recalculé après chaque réception
 
 ## M10 – Achats 5 : réception et contrôle qualité
 

@@ -91,3 +91,15 @@ $routes->group('achats/approbations', ['filter' => 'auth'], static function (Rou
     $routes->post('demarrer', 'ApprovalsController::demarrer');
     $routes->post('(:num)/decider', 'ApprovalsController::decider/$1');
 });
+
+$routes->group('achats/bons-commande', ['filter' => 'permission:bon_commande.consulter'], static function (RouteCollection $routes): void {
+    $routes->get('/', 'PurchaseOrdersController::index');
+    $routes->get('nouveau', 'PurchaseOrdersController::nouveau', ['filter' => 'permission:bon_commande.creer']);
+    $routes->post('/', 'PurchaseOrdersController::creer', ['filter' => 'permission:bon_commande.creer']);
+    $routes->get('(:num)', 'PurchaseOrdersController::afficher/$1');
+    $routes->post('(:num)/envoyer', 'PurchaseOrdersController::envoyer/$1', ['filter' => 'permission:bon_commande.envoyer']);
+    $routes->post('(:num)/annuler', 'PurchaseOrdersController::annuler/$1', ['filter' => 'permission:bon_commande.creer']);
+    $routes->post('(:num)/cloturer', 'PurchaseOrdersController::cloturer/$1', ['filter' => 'permission:bon_commande.creer']);
+    $routes->post('ligne/(:num)/modifier', 'PurchaseOrdersController::modifierLigne/$1', ['filter' => 'permission:bon_commande.creer']);
+    $routes->post('(:num)/recalculer', 'PurchaseOrdersController::recalculer/$1', ['filter' => 'permission:bon_commande.consulter']);
+});
