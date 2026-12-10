@@ -79,9 +79,9 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 - [x] M1.8 Configurer la locale française, le fuseau horaire (Indian/Antananarivo), les formats de date et de montant (Ar sans décimale à l'affichage)
 
-- [ ] M1.9 Créer une classe de base `BaseService` qui gère transaction, exceptions métier et retour uniforme
+- [x] M1.9 Créer une classe de base `BaseService` qui gère transaction, exceptions métier et retour uniforme
 
-- [ ] M1.10 Créer les exceptions métier (`TransitionInterdite`, `StockInsuffisant`, `DroitRefuse`, `DoublonDetecte`)
+- [x] M1.10 Créer les exceptions métier (`TransitionInterdite`, `StockInsuffisant`, `DroitRefuse`, `DoublonDetecte`)
 
 - [ ] M1.11 Mettre en place la gestion d'erreurs : page d'erreur propre, logs applicatifs
 
