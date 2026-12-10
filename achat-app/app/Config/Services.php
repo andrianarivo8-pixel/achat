@@ -19,14 +19,30 @@ use CodeIgniter\Config\BaseService;
  */
 class Services extends BaseService
 {
-    /*
-     * public static function example($getShared = true)
-     * {
-     *     if ($getShared) {
-     *         return static::getSharedInstance('example');
-     *     }
-     *
-     *     return new \CodeIgniter\Example();
-     * }
-     */
+    public static function auth(bool $getShared = true): \App\Services\AuthService
+    {
+        if ($getShared) {
+            return static::getSharedInstance('auth');
+        }
+
+        return new \App\Services\AuthService();
+    }
+
+    public static function authorization(bool $getShared = true): \App\Services\AuthorizationService
+    {
+        if ($getShared) {
+            return static::getSharedInstance('authorization');
+        }
+
+        return new \App\Services\AuthorizationService();
+    }
+
+    public static function delegation(bool $getShared = true): \App\Services\DelegationService
+    {
+        if ($getShared) {
+            return static::getSharedInstance('delegation');
+        }
+
+        return new \App\Services\DelegationService();
+    }
 }

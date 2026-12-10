@@ -21,12 +21,15 @@
 </head>
 <body>
     <?php
-    $roles = array_map(static fn ($role) => mb_strtolower((string) $role), $roles ?? []);
+    $utilisateurConnecte = service('auth')->utilisateur();
+    $codesRoles = $utilisateurConnecte === null
+        ? []
+        : array_map(static fn ($role) => $role['code'], $utilisateurConnecte['roles']);
     $menu = [
         ['label' => 'Accueil', 'url' => site_url('/'), 'roles' => []],
-        ['label' => 'Achats', 'url' => site_url('achats'), 'roles' => ['administrateur', 'demandeur', 'service achat', 'finance', 'dg']],
-        ['label' => 'Ventes', 'url' => site_url('ventes'), 'roles' => ['administrateur', 'commercial']],
-        ['label' => 'Stock', 'url' => site_url('stock'), 'roles' => ['administrateur', 'magasinier', 'responsable stock']],
+        ['label' => 'Achats', 'url' => site_url('achats'), 'roles' => ['ADMINISTRATEUR', 'DEMANDEUR', 'SERVICE_ACHAT', 'FINANCE', 'DG']],
+        ['label' => 'Ventes', 'url' => site_url('ventes'), 'roles' => ['ADMINISTRATEUR', 'COMMERCIAL']],
+        ['label' => 'Stock', 'url' => site_url('stock'), 'roles' => ['ADMINISTRATEUR', 'MAGASINIER', 'RESPONSABLE_STOCK']],
     ];
     ?>
     <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navigation principale">
@@ -38,15 +41,26 @@
             <div class="collapse navbar-collapse" id="mainNavigation">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <?php foreach ($menu as $item): ?>
-                        <?php if ($item['roles'] === [] || array_intersect($roles, $item['roles']) !== []): ?>
+                        <?php if ($item['roles'] === [] || array_intersect($codesRoles, $item['roles']) !== []): ?>
                             <li class="nav-item"><a class="nav-link" href="<?= esc($item['url']) ?>"><?= esc($item['label']) ?></a></li>
                         <?php endif ?>
                     <?php endforeach ?>
                 </ul>
-                <?php if (($userName ?? null) !== null): ?>
-                    <span class="navbar-text"><?= esc($userName) ?></span>
+                <?php if ($utilisateurConnecte !== null): ?>
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                        <?php if (service('authorization')->can($utilisateurConnecte, 'utilisateurs.gerer')): ?>
+                            <li class="nav-item"><a class="nav-link" href="<?= esc(site_url('admin/utilisateurs')) ?>">Utilisateurs</a></li>
+                        <?php endif ?>
+                        <li class="nav-item"><a class="nav-link" href="<?= esc(site_url('delegations')) ?>">Délégations</a></li>
+                        <li class="nav-item"><a class="nav-link" href="<?= esc(site_url('mot-de-passe')) ?>"><?= esc($utilisateurConnecte['nom']) ?></a></li>
+                        <li class="nav-item">
+                            <?= form_open(site_url('deconnexion'), ['class' => 'd-inline']) ?>
+                                <button type="submit" class="btn btn-sm btn-outline-light">Déconnexion</button>
+                            <?= form_close() ?>
+                        </li>
+                    </ul>
                 <?php else: ?>
-                    <span class="navbar-text small">Mode initialisation</span>
+                    <a class="btn btn-sm btn-outline-light" href="<?= esc(site_url('connexion')) ?>">Connexion</a>
                 <?php endif ?>
             </div>
         </div>

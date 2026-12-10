@@ -39,6 +39,6 @@
     },
     "scripts": {
         "test": "phpunit -c phpunit.dist.xml",
-        "db:reset-tests": "php spark migrate:refresh -g tests"
+        "db:reset-tests": "php spark db:reset-tests"
     }
 }

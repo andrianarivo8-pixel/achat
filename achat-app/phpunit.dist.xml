@@ -54,7 +54,10 @@
         <!-- Database configuration -->
         <env name="database.tests.hostname" value="127.0.0.1"/>
         <env name="database.tests.database" value="achat_test"/>
+        <env name="database.tests.username" value="postgres"/>
+        <env name="database.tests.password" value="1234"/>
         <env name="database.tests.DBDriver" value="Postgre"/>
+        <env name="database.tests.charset" value="utf8"/>
         <env name="database.tests.schema" value="public"/>
         <env name="database.tests.port" value="5432"/>
     </php>

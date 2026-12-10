@@ -89,25 +89,25 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ## M2 – Authentification, rôles, permissions
 
-☐ M2.1 BD : tables `users`, `roles`, `permissions`, `role_permissions`, `user_roles`, `departments`
+- [x] M2.1 BD : tables `users`, `roles`, `permissions`, `role_permissions`, `user_roles`, `departments`
 
-☐ M2.2 Installer et configurer CodeIgniter Shield (ou authentification maison), politique de mot de passe, expiration de session
+- [x] M2.2 Installer et configurer CodeIgniter Shield (ou authentification maison), politique de mot de passe, expiration de session
 
-☐ M2.3 Seeder : 8 rôles (Demandeur, Magasinier, Service Achat, Finance, DG, Commercial, Responsable stock, Administrateur) et leurs permissions
+- [x] M2.3 Seeder : 8 rôles (Demandeur, Magasinier, Service Achat, Finance, DG, Commercial, Responsable stock, Administrateur) et leurs permissions
 
-☐ M2.4 Créer le filter `PermissionFilter` appliqué par groupe de routes
+- [x] M2.4 Créer le filter `PermissionFilter` appliqué par groupe de routes
 
-☐ M2.5 Créer un service `AuthorizationService::can($user, $permission, $document)` réutilisable dans les Services
+- [x] M2.5 Créer un service `AuthorizationService::can($user, $permission, $document)` réutilisable dans les Services
 
-☐ M2.6 Implémenter la règle de séparation des tâches : interdiction d'approuver un document qu'on a créé
+- [x] M2.6 Implémenter la règle de séparation des tâches : interdiction d'approuver un document qu'on a créé
 
-☐ M2.7 VUE : connexion, déconnexion, changement de mot de passe, page « accès refusé »
+- [x] M2.7 VUE : connexion, déconnexion, changement de mot de passe, page « accès refusé »
 
-☐ M2.8 VUE admin : liste des utilisateurs, création, désactivation, affectation des rôles et du département
+- [x] M2.8 VUE admin : liste des utilisateurs, création, désactivation, affectation des rôles et du département
 
-☐ M2.9 Gérer la délégation temporaire d'approbation (table `delegations`, dates de début et de fin)
+- [x] M2.9 Gérer la délégation temporaire d'approbation (table `delegations`, dates de début et de fin)
 
-☐ M2.10 TST : un rôle sans droit reçoit un refus sur chaque route sensible ; un compte désactivé ne peut plus se connecter
+- [x] M2.10 TST : un rôle sans droit reçoit un refus sur chaque route sensible ; un compte désactivé ne peut plus se connecter
 
 ## M3 – Transverse : audit, historique, numérotation, paramètres
 
