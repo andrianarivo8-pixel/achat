@@ -55,6 +55,8 @@
 # database.default.password = 
 # database.default.DBDriver = Postgre
 # database.default.port = 5432
+# database.default.charset = utf8
+# database.default.schema = public
 
 
 #--------------------------------------------------------------------

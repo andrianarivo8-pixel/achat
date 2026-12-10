@@ -63,31 +63,31 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ## M1 – Initialisation technique
 
-☐ M1.1 Installer PHP 8.2+, Composer, PostgreSQL 15+, extensions `pdo_pgsql`, `intl`, `mbstring`
+- [x] M1.1 Installer PHP 8.2+, Composer, PostgreSQL 15+, extensions `pdo_pgsql`, `intl`, `mbstring`
 
-☐ M1.2 Créer le projet CodeIgniter 4 via Composer
+- [x] M1.2 Créer le projet CodeIgniter 4 via Composer
 
-☐ M1.3 Configurer `.env` (environnement, base de données, `baseURL`, clé de chiffrement) et ajouter `.env` au `.gitignore`
+- [x] M1.3 Configurer `.env` (environnement, base de données, `baseURL`, clé de chiffrement) et ajouter `.env` au `.gitignore`
 
-☐ M1.4 Créer la base PostgreSQL, un utilisateur applicatif aux droits limités et un utilisateur de migration
+- [x] M1.4 Créer la base PostgreSQL, un utilisateur applicatif aux droits limités et un utilisateur de migration
 
-☐ M1.5 Tester la connexion (`php spark db:table` ou migration vide)
+- [x] M1.5 Tester la connexion (`php spark db:table` ou migration vide)
 
-☐ M1.6 Organiser les dossiers : `app/Services`, `app/Entities`, `app/Models`, `app/Filters`, `app/Libraries`, `app/Views/<domaine>`
+- [x] M1.6 Organiser les dossiers : `app/Services`, `app/Entities`, `app/Models`, `app/Filters`, `app/Libraries`, `app/Views/<domaine>`
 
-☐ M1.7 Créer un layout de base (en-tête, menu par rôle, zone de messages, pied de page) avec Bootstrap
+- [x] M1.7 Créer un layout de base (en-tête, menu par rôle, zone de messages, pied de page) avec Bootstrap
 
-☐ M1.8 Configurer la locale française, le fuseau horaire (Indian/Antananarivo), les formats de date et de montant (Ar sans décimale à l'affichage)
+- [x] M1.8 Configurer la locale française, le fuseau horaire (Indian/Antananarivo), les formats de date et de montant (Ar sans décimale à l'affichage)
 
-☐ M1.9 Créer une classe de base `BaseService` qui gère transaction, exceptions métier et retour uniforme
+- [ ] M1.9 Créer une classe de base `BaseService` qui gère transaction, exceptions métier et retour uniforme
 
-☐ M1.10 Créer les exceptions métier (`TransitionInterdite`, `StockInsuffisant`, `DroitRefuse`, `DoublonDetecte`)
+- [ ] M1.10 Créer les exceptions métier (`TransitionInterdite`, `StockInsuffisant`, `DroitRefuse`, `DoublonDetecte`)
 
-☐ M1.11 Mettre en place la gestion d'erreurs : page d'erreur propre, logs applicatifs
+- [ ] M1.11 Mettre en place la gestion d'erreurs : page d'erreur propre, logs applicatifs
 
-☐ M1.12 Installer PHPUnit, configurer une base de test PostgreSQL séparée et une commande de remise à zéro
+- [ ] M1.12 Installer PHPUnit, configurer une base de test PostgreSQL séparée et une commande de remise à zéro
 
-☐ M1.13 Écrire un premier test qui passe (smoke test) et le brancher sur un script `composer test`
+- [ ] M1.13 Écrire un premier test qui passe (smoke test) et le brancher sur un script `composer test`
 
 ## M2 – Authentification, rôles, permissions
 

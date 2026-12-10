@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Application de gestion des achats, ventes et stocks">
+    <title><?= esc($title ?? 'Accueil') ?> · Achat</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        :root { --achat-ink: #17324d; --achat-accent: #167d75; }
+        body { min-height: 100vh; display: flex; flex-direction: column; background: #f4f7fa; color: #263746; }
+        .navbar-brand { font-weight: 700; letter-spacing: .02em; }
+        .navbar { background: var(--achat-ink); }
+        .navbar .nav-link { color: rgba(255,255,255,.78); }
+        .navbar .nav-link:hover, .navbar .nav-link:focus { color: #fff; }
+        main { flex: 1; }
+        .page-heading { color: var(--achat-ink); }
+        .welcome-card { border: 0; border-top: 4px solid var(--achat-accent); }
+        footer { background: #fff; }
+    </style>
+</head>
+<body>
+    <?php
+    $roles = array_map(static fn ($role) => mb_strtolower((string) $role), $roles ?? []);
+    $menu = [
+        ['label' => 'Accueil', 'url' => site_url('/'), 'roles' => []],
+        ['label' => 'Achats', 'url' => site_url('achats'), 'roles' => ['administrateur', 'demandeur', 'service achat', 'finance', 'dg']],
+        ['label' => 'Ventes', 'url' => site_url('ventes'), 'roles' => ['administrateur', 'commercial']],
+        ['label' => 'Stock', 'url' => site_url('stock'), 'roles' => ['administrateur', 'magasinier', 'responsable stock']],
+    ];
+    ?>
+    <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navigation principale">
+        <div class="container">
+            <a class="navbar-brand" href="<?= site_url('/') ?>">Achat <span class="text-info">·</span> Gestion</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Afficher le menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavigation">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <?php foreach ($menu as $item): ?>
+                        <?php if ($item['roles'] === [] || array_intersect($roles, $item['roles']) !== []): ?>
+                            <li class="nav-item"><a class="nav-link" href="<?= esc($item['url']) ?>"><?= esc($item['label']) ?></a></li>
+                        <?php endif ?>
+                    <?php endforeach ?>
+                </ul>
+                <?php if (($userName ?? null) !== null): ?>
+                    <span class="navbar-text"><?= esc($userName) ?></span>
+                <?php else: ?>
+                    <span class="navbar-text small">Mode initialisation</span>
+                <?php endif ?>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4 py-lg-5">
+        <?php foreach (['success' => 'success', 'error' => 'danger', 'warning' => 'warning', 'info' => 'info'] as $key => $style): ?>
+            <?php if (session()->getFlashdata($key)): ?>
+                <div class="alert alert-<?= $style ?> alert-dismissible fade show" role="alert">
+                    <?= esc(session()->getFlashdata($key)) ?>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+                </div>
+            <?php endif ?>
+        <?php endforeach ?>
+
+        <?= $this->renderSection('content') ?>
+    </main>
+
+    <footer class="border-top py-3 mt-4">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between gap-1 small text-secondary">
+            <span>Gestion des achats, ventes et stocks</span>
+            <span>&copy; <?= date('Y') ?> · Application interne</span>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
