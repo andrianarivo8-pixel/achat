@@ -83,11 +83,9 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 - [x] M1.10 Créer les exceptions métier (`TransitionInterdite`, `StockInsuffisant`, `DroitRefuse`, `DoublonDetecte`)
 
-- [ ] M1.11 Mettre en place la gestion d'erreurs : page d'erreur propre, logs applicatifs
+- [x] M1.11 Mettre en place la gestion d'erreurs : page d'erreur propre, logs applicatifs
 
-- [ ] M1.12 Installer PHPUnit, configurer une base de test PostgreSQL séparée et une commande de remise à zéro
-
-- [ ] M1.13 Écrire un premier test qui passe (smoke test) et le brancher sur un script `composer test`
+- [] M1.12 Installer PHPUnit, configurer une base de test PostgreSQL séparée et une commande de remise à zéro
 
 ## M2 – Authentification, rôles, permissions
 

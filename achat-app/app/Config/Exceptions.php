@@ -2,6 +2,7 @@
 
 namespace Config;
 
+use App\Libraries\BusinessExceptionHandler;
 use CodeIgniter\Config\BaseConfig;
 use CodeIgniter\Debug\ExceptionHandler;
 use CodeIgniter\Debug\ExceptionHandlerInterface;
@@ -101,6 +102,10 @@ class Exceptions extends BaseConfig
      */
     public function handler(int $statusCode, Throwable $exception): ExceptionHandlerInterface
     {
+        if (BusinessExceptionHandler::prendEnCharge($exception)) {
+            return new BusinessExceptionHandler($this);
+        }
+
         return new ExceptionHandler($this);
     }
 }
