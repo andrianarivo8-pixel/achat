@@ -111,27 +111,27 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ## M3 – Transverse : audit, historique, numérotation, paramètres
 
-☐ M3.1 BD : `audit_logs`, `status_history`, `approvals`, `attachments`, `number_sequences`, `settings`
+- [x] M3.1 BD : `audit_logs`, `status_history`, `approvals`, `attachments`, `number_sequences`, `settings`
 
-☐ M3.2 Créer `AuditService::log($action, $entite, $id, $avant, $apres, $motif)` (utilisateur, IP, horodatage)
+- [x] M3.2 Créer `AuditService::log($action, $entite, $id, $avant, $apres, $motif)` (utilisateur, IP, horodatage)
 
-☐ M3.3 Créer `StatusService::transition($document, $nouveauStatut, $motif)` qui vérifie le tableau des transitions, écrit l'historique et lève `TransitionInterdite` sinon
+- [x] M3.3 Créer `StatusService::transition($document, $nouveauStatut, $motif)` qui vérifie le tableau des transitions, écrit l'historique et lève `TransitionInterdite` sinon
 
-☐ M3.4 Brancher les événements de modèle CI4 pour auditer création et modification des entités sensibles
+- [x] M3.4 Brancher les événements de modèle CI4 pour auditer création et modification des entités sensibles
 
-☐ M3.5 Trigger PostgreSQL ou droits restreints : interdire `UPDATE` et `DELETE` sur `audit_logs`, `status_history`
+- [x] M3.5 Trigger PostgreSQL ou droits restreints : interdire `UPDATE` et `DELETE` sur `audit_logs`, `status_history`
 
-☐ M3.6 Créer `NumberingService` basé sur séquences PostgreSQL par type et par année (`DA-2026-0001`, `BC-2026-0001`, `FA-…`) sans doublon en concurrence
+- [x] M3.6 Créer `NumberingService` basé sur séquences PostgreSQL par type et par année (`DA-2026-0001`, `BC-2026-0001`, `FA-…`) sans doublon en concurrence
 
-☐ M3.7 Créer `SettingsService` (lecture avec cache, modification tracée) pour seuils d'approbation HT en Ar, tolérances de prix/quantité/délai, sur-livraison (0 % par défaut), TVA par défaut (20 %), devise unique Ar
+- [x] M3.7 Créer `SettingsService` (lecture avec cache, modification tracée) pour seuils d'approbation HT en Ar, tolérances de prix/quantité/délai, sur-livraison (0 % par défaut), TVA par défaut (20 %), devise unique Ar
 
-☐ M3.8 Gérer les pièces jointes : upload sécurisé (types et taille autorisés), stockage hors dossier public, rattachement à un document
+- [x] M3.8 Gérer les pièces jointes : upload sécurisé (types et taille autorisés), stockage hors dossier public, rattachement à un document
 
-☐ M3.9 VUE : composant réutilisable « historique du document » et « documents liés »
+- [x] M3.9 VUE : composant réutilisable « historique du document » et « documents liés »
 
-☐ M3.10 VUE admin : écran de paramétrage (seuils, tolérances) et consultation du journal d'audit avec filtres
+- [x] M3.10 VUE admin : écran de paramétrage (seuils, tolérances) et consultation du journal d'audit avec filtres
 
-☐ M3.11 TST : transition interdite refusée ; deux demandes simultanées de numéro ne produisent jamais le même numéro
+- [x] M3.11 TST : transition interdite refusée ; deux demandes simultanées de numéro ne produisent jamais le même numéro
 
 ## M4 – Référentiels
 

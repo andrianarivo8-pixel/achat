@@ -51,6 +51,12 @@
                         <?php if (service('authorization')->can($utilisateurConnecte, 'utilisateurs.gerer')): ?>
                             <li class="nav-item"><a class="nav-link" href="<?= esc(site_url('admin/utilisateurs')) ?>">Utilisateurs</a></li>
                         <?php endif ?>
+                        <?php if (service('authorization')->can($utilisateurConnecte, 'parametres.gerer')): ?>
+                            <li class="nav-item"><a class="nav-link" href="<?= esc(site_url('admin/parametres')) ?>">Paramètres</a></li>
+                        <?php endif ?>
+                        <?php if (service('authorization')->can($utilisateurConnecte, 'audit.consulter')): ?>
+                            <li class="nav-item"><a class="nav-link" href="<?= esc(site_url('admin/audit')) ?>">Journal d'audit</a></li>
+                        <?php endif ?>
                         <li class="nav-item"><a class="nav-link" href="<?= esc(site_url('delegations')) ?>">Délégations</a></li>
                         <li class="nav-item"><a class="nav-link" href="<?= esc(site_url('mot-de-passe')) ?>"><?= esc($utilisateurConnecte['nom']) ?></a></li>
                         <li class="nav-item">

@@ -164,6 +164,37 @@ class Workflows extends BaseConfig
     ];
 
     /**
+     * Table métier associée à chaque type de document.
+     *
+     * @var array<string, string>
+     */
+    public array $tables = [
+        'demande_achat'       => 'demandes_achat',
+        'offre_fournisseur'   => 'offres_fournisseur',
+        'bon_commande'        => 'bons_commande',
+        'reception'           => 'receptions',
+        'facture_fournisseur' => 'factures_fournisseur',
+        'devis'               => 'devis',
+        'commande_client'     => 'commandes_client',
+        'session_inventaire'  => 'sessions_inventaire',
+    ];
+
+    /**
+     * Statuts dont l'atteinte exige un motif explicite.
+     *
+     * @var list<string>
+     */
+    public array $motifsObligatoires = [
+        'BROUILLON',
+        'REJETEE',
+        'ANNULEE',
+        'ANNULE',
+        'REFUSE',
+        'BLOQUEE',
+        'ECARTEE',
+    ];
+
+    /**
      * Libellés français des statuts, pour l'affichage.
      *
      * @var array<string, string>
@@ -216,5 +247,29 @@ class Workflows extends BaseConfig
     public function statutInitial(string $document): ?string
     {
         return $this->statutsInitiaux[$document] ?? null;
+    }
+
+    /**
+     * Retourne la table métier d'un type de document.
+     */
+    public function tableDocument(string $document): ?string
+    {
+        return $this->tables[$document] ?? null;
+    }
+
+    /**
+     * Ce statut exige-t-il un motif ?
+     */
+    public function motifObligatoire(string $statut): bool
+    {
+        return in_array($statut, $this->motifsObligatoires, true);
+    }
+
+    /**
+     * Libellé français d'un statut, ou le code brut s'il est inconnu.
+     */
+    public function libelle(string $statut): string
+    {
+        return $this->libelles[$statut] ?? $statut;
     }
 }

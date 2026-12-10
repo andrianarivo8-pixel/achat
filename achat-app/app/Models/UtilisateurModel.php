@@ -2,13 +2,15 @@
 
 namespace App\Models;
 
-use CodeIgniter\Model;
-
 /**
  * Modèle utilisateur (table française `utilisateurs`).
+ *
+ * Hérite de BaseAuditModel : créations et modifications sont journalisées.
  */
-class UtilisateurModel extends Model
+class UtilisateurModel extends BaseAuditModel
 {
+    protected bool $auditActif      = true;
+    protected string $entiteAudit   = 'utilisateurs';
     protected $table            = 'utilisateurs';
     protected $primaryKey       = 'id';
     protected $returnType       = 'array';
@@ -102,6 +104,9 @@ class UtilisateurModel extends Model
      */
     public function definirRoles(int $id, array $roleIds): void
     {
+        $avant = array_column($this->rolesDe($id), 'code');
+        sort($avant);
+
         $this->db->transStart();
         $this->db->table('utilisateur_roles')->where('utilisateur_id', $id)->delete();
 
@@ -115,6 +120,23 @@ class UtilisateurModel extends Model
         }
 
         $this->db->transComplete();
+
+        if ($this->db->transStatus() === false) {
+            return;
+        }
+
+        $apres = array_column($this->rolesDe($id), 'code');
+        sort($apres);
+
+        if ($avant !== $apres) {
+            service('audit')->log(
+                'roles.modification',
+                'utilisateurs',
+                $id,
+                ['roles' => $avant],
+                ['roles' => $apres],
+            );
+        }
     }
 
     public function listeAvecRoles(): array

@@ -45,4 +45,49 @@ class Services extends BaseService
 
         return new \App\Services\DelegationService();
     }
+
+    public static function audit(bool $getShared = true): \App\Services\AuditService
+    {
+        if ($getShared) {
+            return static::getSharedInstance('audit');
+        }
+
+        return new \App\Services\AuditService();
+    }
+
+    public static function status(bool $getShared = true): \App\Services\StatusService
+    {
+        if ($getShared) {
+            return static::getSharedInstance('status');
+        }
+
+        return new \App\Services\StatusService();
+    }
+
+    public static function numbering(bool $getShared = true): \App\Services\NumberingService
+    {
+        if ($getShared) {
+            return static::getSharedInstance('numbering');
+        }
+
+        return new \App\Services\NumberingService();
+    }
+
+    public static function settings(bool $getShared = true): \App\Services\SettingsService
+    {
+        if ($getShared) {
+            return static::getSharedInstance('settings');
+        }
+
+        return new \App\Services\SettingsService();
+    }
+
+    public static function piecesJointes(bool $getShared = true): \App\Services\PiecesJointesService
+    {
+        if ($getShared) {
+            return static::getSharedInstance('piecesJointes');
+        }
+
+        return new \App\Services\PiecesJointesService();
+    }
 }

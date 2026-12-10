@@ -16,4 +16,22 @@ class TransitionInterdite extends RuntimeException
             $arrivee,
         ));
     }
+
+    public static function motifRequis(string $document, string $arrivee): self
+    {
+        return new self(sprintf(
+            'Un motif est obligatoire pour passer le document %s au statut %s.',
+            $document,
+            $arrivee,
+        ));
+    }
+
+    public static function statutInconnu(string $document, string $statut): self
+    {
+        return new self(sprintf(
+            'Le statut « %s » n\'existe pas pour le type de document %s.',
+            $statut,
+            $document,
+        ));
+    }
 }
