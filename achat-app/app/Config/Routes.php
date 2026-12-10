@@ -85,3 +85,9 @@ $routes->group('achats/offres', ['filter' => 'permission:offre.consulter'], stat
     $routes->post('(:num)/disponibilite', 'SupplierQuotesController::confirmer/$1', ['filter' => 'permission:offre.gerer']);
     $routes->post('(:num)/derogation/(:num)/approuver', 'SupplierQuotesController::approuverDerogation/$1/$2', ['filter' => 'auth']);
 });
+
+$routes->group('achats/approbations', ['filter' => 'auth'], static function (RouteCollection $routes): void {
+    $routes->get('/', 'ApprovalsController::index');
+    $routes->post('demarrer', 'ApprovalsController::demarrer');
+    $routes->post('(:num)/decider', 'ApprovalsController::decider/$1');
+});

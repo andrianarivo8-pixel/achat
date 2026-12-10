@@ -31,6 +31,7 @@
             ['label' => 'Demandes d’achat', 'url' => 'achats/demandes', 'roles' => ['ADMINISTRATEUR', 'DEMANDEUR', 'SERVICE_ACHAT', 'MAGASINIER', 'FINANCE', 'DG']],
             ['label' => 'Nouvelle DA', 'url' => 'achats/demandes/nouveau', 'roles' => ['DEMANDEUR']],
             ['label' => 'DA à vérifier en stock', 'url' => 'achats/demandes/stock', 'roles' => ['MAGASINIER', 'RESPONSABLE_STOCK']],
+            ['label' => 'Approbations à traiter', 'url' => 'achats/approbations', 'roles' => ['SERVICE_ACHAT', 'FINANCE', 'DG']],
         ]],
         ['label' => 'Référentiels', 'url' => site_url('referentiels/articles'), 'roles' => ['ADMINISTRATEUR', 'SERVICE_ACHAT', 'COMMERCIAL', 'RESPONSABLE_STOCK'], 'children' => [
             ['label' => 'Articles', 'url' => 'referentiels/articles'], ['label' => 'Unités', 'url' => 'referentiels/unites'], ['label' => 'Taux de TVA', 'url' => 'referentiels/taux-tva'],

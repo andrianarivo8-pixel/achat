@@ -165,7 +165,9 @@ Vérifier disponibilité, offres retenue/écartée et drapeau arbitrage DG. Cas 
 
 ## M8 — Approbation
 
-Tester les montants `< 500000`, `500000..1999999` et `>= 2000000` Ar. Vérifier SA, Finance, DG, séparation des tâches, délégation et rejet motivé.
+Depuis le comparateur, avec **Service Achat**, cliquer **Lancer l’approbation**. Tester `< 500 000`, `500 000–1 999 999` et `≥ 2 000 000` Ar : les étapes SA, Finance puis DG apparaissent selon le montant.
+
+Avec **Finance**, choisir la priorité disponibilité ou paiement. Avec **DG**, traiter l’arbitrage. Vérifier : créateur interdit, délégation acceptée, rejet/retour avec motif obligatoire, historique et notifications.
 
 ## M9 — Bon de commande
 

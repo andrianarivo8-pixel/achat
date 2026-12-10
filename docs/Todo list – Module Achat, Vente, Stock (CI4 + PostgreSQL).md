@@ -223,23 +223,23 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ## M8 – Achats 3 : approbation
 
-☐ M8.1 BD + MOD : `approval_thresholds` (montant min/max, niveaux requis) et utilisation de `approvals`
+[x] M8.1 BD + MOD : `approval_thresholds` (montant min/max, niveaux requis) et utilisation de `approvals`
 
-☐ M8.2 SVC moteur de circuit : déterminer les niveaux requis selon le montant de l'offre retenue (RG-A7) : SA, puis Finance, puis DG si nécessaire
+[x] M8.2 SVC moteur de circuit : déterminer les niveaux requis selon le montant de l'offre retenue (RG-A7) : SA, puis Finance, puis DG si nécessaire
 
-☐ M8.3 SVC confirmation budgétaire par Finance (RG-A6) avec saisie de la priorité disponibilité/paiement
+[x] M8.3 SVC confirmation budgétaire par Finance (RG-A6) avec saisie de la priorité disponibilité/paiement
 
-☐ M8.4 SVC arbitrage DG (médiateur) quand le seuil d'écart est dépassé ou en cas de désaccord
+[x] M8.4 SVC arbitrage DG (médiateur) quand le seuil d'écart est dépassé ou en cas de désaccord
 
-☐ M8.5 SVC décision APPROUVE ou REJETEE avec motif obligatoire pour le rejet (RG-A8) ; retour pour correction possible
+[x] M8.5 SVC décision APPROUVE ou REJETEE avec motif obligatoire pour le rejet (RG-A8) ; retour pour correction possible
 
-☐ M8.6 SVC application de la séparation des tâches et de la délégation
+[x] M8.6 SVC application de la séparation des tâches et de la délégation
 
-☐ M8.7 VUE : écran « À traiter » par rôle (documents en attente de ma décision), fiche d'approbation avec historique des décisions
+[x] M8.7 VUE : écran « À traiter » par rôle (documents en attente de ma décision), fiche d'approbation avec historique des décisions
 
-☐ M8.8 Notifications : alerte au prochain approbateur, au demandeur en cas de décision
+[x] M8.8 Notifications : alerte au prochain approbateur, au demandeur en cas de décision
 
-☐ M8.9 TST : montant faible n'exige pas la DG ; montant élevé l'exige ; auto-approbation refusée ; rejet sans motif refusé ; délégation fonctionnelle
+[x] M8.9 TST : montant faible n'exige pas la DG ; montant élevé l'exige ; auto-approbation refusée ; rejet sans motif refusé ; délégation fonctionnelle
 
 ## M9 – Achats 4 : bon de commande (BC)
 

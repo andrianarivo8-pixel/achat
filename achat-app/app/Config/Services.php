@@ -82,6 +82,12 @@ class Services extends BaseService
         return new \App\Services\SettingsService();
     }
 
+    public static function approvals(bool $getShared = true): \App\Services\ApprovalService
+    {
+        if ($getShared) return static::getSharedInstance('approvals');
+        return new \App\Services\ApprovalService();
+    }
+
     public static function referentiels(bool $getShared = true): \App\Services\ReferentielService
     {
         if ($getShared) {
