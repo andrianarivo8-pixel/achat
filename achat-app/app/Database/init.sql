@@ -1,6 +1,7 @@
 -- ============================================================
 -- Base de données Achat · Vente · Stock
 -- CodeIgniter 4 + PostgreSQL
+-- Schéma uniquement : les données initiales sont dans seed.sql
 -- ============================================================
 
 -- ============================================================
@@ -254,7 +255,7 @@ CREATE TABLE offres_fournisseur (
     condition_paiement_id   INTEGER REFERENCES conditions_paiement(id),
     proforma                VARCHAR(255),
     proposee_par_systeme    BOOLEAN DEFAULT FALSE,
-    statut                  VARCHAR(30) NOT NULL DEFAULT 'SOUMIS',
+    statut                  VARCHAR(30) NOT NULL DEFAULT 'SAISIE',
     cree_le                 TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     modifie_le              TIMESTAMP,
     cree_par                INTEGER
@@ -344,7 +345,7 @@ CREATE TABLE factures_fournisseur (
     total_ht            NUMERIC(18,2) NOT NULL DEFAULT 0,
     total_tva           NUMERIC(18,2) NOT NULL DEFAULT 0,
     total_ttc           NUMERIC(18,2) NOT NULL DEFAULT 0,
-    statut              VARCHAR(30) NOT NULL DEFAULT 'BROUILLON',
+    statut              VARCHAR(30) NOT NULL DEFAULT 'SAISIE',
     UNIQUE (fournisseur_id, numero_facture),
     cree_le             TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     modifie_le          TIMESTAMP,
@@ -508,7 +509,7 @@ CREATE TABLE ajustements_stock (
 CREATE TABLE sessions_inventaire (
     id              SERIAL PRIMARY KEY,
     entrepot_id     INTEGER NOT NULL REFERENCES entrepots(id),
-    statut          VARCHAR(30) NOT NULL DEFAULT 'OUVERTE',
+    statut          VARCHAR(30) NOT NULL DEFAULT 'OUVERT',
     ouverte_le      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     cree_le         TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     modifie_le      TIMESTAMP,
@@ -572,7 +573,7 @@ CREATE TABLE commandes_client (
     numero          VARCHAR(40) NOT NULL UNIQUE,
     devis_id        INTEGER REFERENCES devis(id),
     client_id       INTEGER NOT NULL REFERENCES clients(id),
-    statut          VARCHAR(30) NOT NULL DEFAULT 'BROUILLON',
+    statut          VARCHAR(30) NOT NULL DEFAULT 'CONFIRMEE',
     cree_le         TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     modifie_le      TIMESTAMP,
     cree_par        INTEGER

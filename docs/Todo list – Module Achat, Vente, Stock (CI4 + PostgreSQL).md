@@ -44,19 +44,22 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ## M0 – Préparation et conventions
 
-☐ M0.1 Relire le cahier des charges et lister les points à valider (seuils, tolérances, CMUP/FIFO, quarantaine, lots)
+- [x] M0.1 Relire le cahier des charges et lister les points à valider (seuils, tolérances, CMUP/FIFO, quarantaine, lots)
 
-☐ M0.2 Figer les valeurs par défaut des paramètres (tolérance prix %, tolérance quantité %, écart de délai, seuils d'approbation en Ar, sur-livraison 0 %)
+- [x] M0.2 Décisions V1 validées le 10/12/2026 : seuils HT en Ar (Service Achat < 500 000 ; Achat + Finance de 500 000 à < 2 000 000 ; Achat + Finance + DG dès 2 000 000), quantité facturée tolérée de 0 à 2 % au-dessus de l'accepté, prix facture/BC paramétrable dans la plage ±2 à ±5 %, sur-livraison 0 % par défaut, délai paramétrable entre 7 et 15 jours. Les valeurs opérationnelles exactes de prix et délai restent à configurer.
+    - [x] M0.2a Facturation vente sur quantités livrées (partiel autorisé, reliquat sur le commandé non livré).
+    - [x] M0.2b CMUP par article et entrepôt en V1 ; FIFO reporté en extension.
+    - [x] M0.2c Quarantaine activée en V1 ; quantités indisponibles jusqu'à libération ou rejet avec motif.
+    - [x] M0.2d Lots et péremption reportés en V2 ; 1 société en V1 ; multi-entrepôts activé.
+    - [x] M0.2e Devise unique Ariary ; TVA paramétrable à 20 % par défaut (0 %, 5 %, 10 % également possibles), taux figé sur chaque document à sa création.
 
-☐ M0.3 Créer le dépôt Git ; définir les branches (`main`, `develop`, `feature/Mx-nom`) et la convention de commits
+- [x] M0.3 Créer le dépôt Git ; définir les branches (`main`, `develop`, `feature/Mx-nom`) et la convention de commits
 
-☐ M0.4 Créer le tableau de suivi (Kanban) avec une carte par tâche de cette liste
+- [x] M0.4 Définir les conventions de nommage : tables en snake_case au pluriel français, statuts en MAJUSCULES, colonnes `cree_le`, `modifie_le`, `cree_par`
 
-☐ M0.5 Définir les conventions de nommage : tables en snake\_case au pluriel anglais, statuts en MAJUSCULES, colonnes `created_at`, `updated_at`, `created_by`
+- [x] M0.5 Définir le dictionnaire des statuts et des transitions autorisées (copie de la section 6 du cahier des charges, en tableau exploitable par le code)
 
-☐ M0.6 Définir le dictionnaire des statuts et des transitions autorisées (copie de la section 6 du cahier des charges, en tableau exploitable par le code)
-
-☐ M0.7 Dessiner le MCD/MLD global (diagramme entités-relations) et le faire valider
+☐ M0.6 Dessiner le MCD/MLD global (diagramme entités-relations) et le faire valider
 
 ## M1 – Initialisation technique
 
@@ -122,7 +125,7 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ☐ M3.6 Créer `NumberingService` basé sur séquences PostgreSQL par type et par année (`DA-2026-0001`, `BC-2026-0001`, `FA-…`) sans doublon en concurrence
 
-☐ M3.7 Créer `SettingsService` (lecture avec cache, modification tracée) pour tolérances, seuils, TVA par défaut, sur-livraison
+☐ M3.7 Créer `SettingsService` (lecture avec cache, modification tracée) pour seuils d'approbation HT en Ar, tolérances de prix/quantité/délai, sur-livraison (0 % par défaut), TVA par défaut (20 %), devise unique Ar
 
 ☐ M3.8 Gérer les pièces jointes : upload sécurisé (types et taille autorisés), stockage hors dossier public, rattachement à un document
 
@@ -148,7 +151,7 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ☐ M4.7 Import CSV des articles et fournisseurs avec rapport d'erreurs ligne par ligne
 
-☐ M4.8 Seeder de démonstration : 3 entrepôts, 20 articles, 5 fournisseurs, 5 clients, taux de TVA à 20 %
+☐ M4.8 Seeder de démonstration : 3 entrepôts, 20 articles, 5 fournisseurs, 5 clients, taux TVA 0 %, 5 %, 10 %, 20 % (20 % par défaut)
 
 ☐ M4.9 TST : unicité du code article, désactivation d'un article utilisé, validation des champs obligatoires
 
@@ -160,7 +163,7 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ☐ M5.3 SVC `StockService::enregistrerMouvement()` : verrouille la ligne de solde (`FOR UPDATE`), insère le mouvement, met à jour le solde, dans une transaction
 
-☐ M5.4 SVC calcul du coût moyen pondéré (CMUP) à chaque entrée ; stocker la valeur du stock
+☐ M5.4 SVC calcul du coût moyen pondéré (CMUP) à chaque entrée, par article et entrepôt ; stocker la valeur du stock (FIFO non activé en V1)
 
 ☐ M5.5 SVC `StockService::disponible($article, $entrepot)` = physique − réservé (hors quarantaine)
 
@@ -272,7 +275,7 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ☐ M10.5 Idempotence (RG-R5) : un second clic ou une requête simultanée ne crée aucun second mouvement (contrainte d'unicité + vérification de statut sous verrou)
 
-☐ M10.6 SVC gestion des refusés : quarantaine (si activée) ou retour fournisseur prévu
+☐ M10.6 SVC quarantaine activée en V1 : quantités en contrôle qualité indisponibles ; libération ou rejet après contrôle avec motif, retour fournisseur si rejet
 
 ☐ M10.7 SVC calcul et affichage du reliquat (RG-R4) ; clôture du reliquat motivée
 
@@ -292,7 +295,7 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ☐ M11.4 SVC suivi des quantités déjà facturées par ligne de BC
 
-☐ M11.5 SVC rapprochement à 3 pièces ligne par ligne (RG-F1) : quantité facturée ≤ accepté − déjà facturé ; prix = prix du BC
+☐ M11.5 SVC rapprochement à 3 pièces ligne par ligne (RG-F1) : quantité facturée comparée au cumul accepté − déjà facturé avec tolérance paramétrable de 0 à 2 % ; prix comparé au BC avec tolérance paramétrable de ±2 à ±5 %
 
 ☐ M11.6 SVC tolérances (RG-F2) : hors seuil → statut BLOQUEE avec détail des écarts ; exemple 55 acceptées / facture de 60 → 5 bloquées
 
@@ -376,7 +379,7 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ☐ M16.1 BD + MOD : `customer_invoices`, `customer_invoice_lines`, `customer_receipts`, `receipt_allocations`, `customer_credit_notes`, `customer_returns`
 
-☐ M16.2 SVC facture client : basée sur le livré (ou le commandé selon politique validée), calcul HT/TVA/TTC, numérotation continue
+☐ M16.2 SVC facture client : basée uniquement sur les quantités livrées (y compris livraison partielle), reliquat sur le non-livré, calcul HT/TVA/TTC, taux figé à la création, numérotation continue
 
 ☐ M16.3 SVC encaissement partiel ou multiple avec affectation aux factures (RG-V7), statuts à encaisser / partiellement payée / soldée
 
@@ -528,7 +531,7 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ☐ M22.9 Former les utilisateurs clés ; prévoir une période de suivi après mise en service
 
-☐ M22.10 Planifier la V2 : lots et péremption, multi-sociétés, portail fournisseur, EDI
+☐ M22.10 Planifier la V2 : activation de la gestion des lots et péremption (modèle de données prévu), multi-sociétés, FIFO, portail fournisseur, EDI
 
 ## Ordre de travail conseillé (jalons)
 
