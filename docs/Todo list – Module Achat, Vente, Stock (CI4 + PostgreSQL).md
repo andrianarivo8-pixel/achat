@@ -135,23 +135,23 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ## M4 – Référentiels
 
-☐ M4.1 BD + MOD : `units` (unités de mesure), `tax_rates` (avec dates de validité), `cost_centers`, `warehouses`
+- [] M4.1 BD + MOD : `units` (unités de mesure), `tax_rates` (avec dates de validité), `cost_centers`, `warehouses`
 
-☐ M4.2 BD + MOD : `items` (code unique, désignation, unité, type matière première / hors matière première, stock minimum, taux de TVA, actif)
+- [] M4.2 BD + MOD : `items` (code unique, désignation, unité, type matière première / hors matière première, stock minimum, taux de TVA, actif)
 
-☐ M4.3 BD + MOD : `suppliers` (coordonnées, conditions de paiement, statut actif)
+- [] M4.3 BD + MOD : `suppliers` (coordonnées, conditions de paiement, statut actif)
 
-☐ M4.4 BD + MOD : `customers` (coordonnées, plafond de crédit optionnel)
+- [] M4.4 BD + MOD : `customers` (coordonnées, plafond de crédit optionnel)
 
-☐ M4.5 CTL + VUE : CRUD de chaque référentiel avec recherche, pagination, activation/désactivation (jamais de suppression si utilisé)
+- [] M4.5 CTL + VUE : CRUD de chaque référentiel avec recherche, pagination, activation/désactivation (jamais de suppression si utilisé)
 
-☐ M4.6 Règle : un article désactivé n'est plus proposé sur les nouveaux documents mais reste visible dans l'historique
+- [] M4.6 Règle : un article désactivé n'est plus proposé sur les nouveaux documents mais reste visible dans l'historique
 
-☐ M4.7 Import CSV des articles et fournisseurs avec rapport d'erreurs ligne par ligne
+- [] M4.7 Import CSV des articles et fournisseurs avec rapport d'erreurs ligne par ligne
 
-☐ M4.8 Seeder de démonstration : 3 entrepôts, 20 articles, 5 fournisseurs, 5 clients, taux TVA 0 %, 5 %, 10 %, 20 % (20 % par défaut)
+- [] M4.8 Seeder de démonstration : 3 entrepôts, 20 articles, 5 fournisseurs, 5 clients, taux TVA 0 %, 5 %, 10 %, 20 % (20 % par défaut)
 
-☐ M4.9 TST : unicité du code article, désactivation d'un article utilisé, validation des champs obligatoires
+- [] M4.9 TST : unicité du code article, désactivation d'un article utilisé, validation des champs obligatoires
 
 ## M5 – Stock : mouvements et soldes
 
