@@ -34,6 +34,7 @@
             ['label' => 'Approbations à traiter', 'url' => 'achats/approbations', 'roles' => ['SERVICE_ACHAT', 'FINANCE', 'DG']],
             ['label' => 'Bons de commande', 'url' => 'achats/bons-commande', 'roles' => ['SERVICE_ACHAT', 'FINANCE', 'DG']],
             ['label' => 'Réceptions fournisseur', 'url' => 'achats/receptions', 'roles' => ['MAGASINIER', 'SERVICE_ACHAT']],
+            ['label' => 'Factures fournisseurs', 'url' => 'achats/factures-fournisseur', 'roles' => ['SERVICE_ACHAT', 'FINANCE']],
         ]],
         ['label' => 'Référentiels', 'url' => site_url('referentiels/articles'), 'roles' => ['ADMINISTRATEUR', 'SERVICE_ACHAT', 'COMMERCIAL', 'RESPONSABLE_STOCK'], 'children' => [
             ['label' => 'Articles', 'url' => 'referentiels/articles'], ['label' => 'Unités', 'url' => 'referentiels/unites'], ['label' => 'Taux de TVA', 'url' => 'referentiels/taux-tva'],
@@ -74,7 +75,7 @@
                             <li class="nav-item"><a class="nav-link" href="<?= esc(site_url('admin/audit')) ?>">Journal d'audit</a></li>
                         <?php endif ?>
                         <li class="nav-item"><a class="nav-link" href="<?= esc(site_url('delegations')) ?>">Délégations</a></li>
-                        <li class="nav-item"><a class="nav-link" href="<?= esc(site_url('mot-de-passe')) ?>"><?= esc($utilisateurConnecte['nom']) ?></a></li>
+                        <li class="nav-item"><a class="nav-link" href="<?= esc(site_url('profil')) ?>"><?= esc($utilisateurConnecte['nom']) ?> <small>(<?= esc($codesRoles[0] ?? 'Utilisateur') ?>)</small></a></li>
                         <li class="nav-item">
                             <?= form_open(site_url('deconnexion'), ['class' => 'd-inline']) ?>
                                 <button type="submit" class="btn btn-sm btn-outline-light">Déconnexion</button>

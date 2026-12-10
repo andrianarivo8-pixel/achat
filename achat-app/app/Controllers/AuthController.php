@@ -51,6 +51,11 @@ class AuthController extends BaseController
         return view('auth/mot_de_passe', ['title' => 'Changer mon mot de passe']);
     }
 
+    public function profil(): string
+    {
+        return view('auth/profil', ['title' => 'Mon profil', 'utilisateur' => service('auth')->utilisateur()]);
+    }
+
     public function changerMotDePasse(): \CodeIgniter\HTTP\RedirectResponse
     {
         $utilisateur = service('auth')->utilisateur();

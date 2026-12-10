@@ -195,7 +195,13 @@ Compte **DEMANDEUR** ou **FINANCE** : tenter d’ouvrir la saisie. Résultat att
 
 ## M11 — Facture fournisseur
 
-Avec Finance : facture conforme, écarts quantité/prix et rapprochement commande-réception-facture.
+Compte **SERVICE_ACHAT** : menu **Achats → Factures fournisseurs**, choisir un BC avec quantité acceptée, puis saisir la facture. Pour 55 × 10 000 Ar à 20 % : résultat attendu HT `550 000 Ar`, TVA `110 000 Ar`, TTC `660 000 Ar`.
+
+Facturer 60 alors que 55 sont acceptées. Résultat attendu : facture `BLOQUEE`, écart affiché et aucune validation possible sans Finance. Saisir un prix hors tolérance : même résultat. Saisir le même numéro pour le même fournisseur : doublon refusé.
+
+Compte **FINANCE** : ouvrir une facture bloquée, saisir un motif et cliquer **Débloquer**. Résultat attendu : facture `VALIDEE`. Sans motif : refus. Compte **SERVICE_ACHAT** ou **MAGASINIER** : déblocage refusé.
+
+Avec Finance, cliquer **Mettre à payer**. Résultat attendu : statut `A_PAYER`. Une facture sans quantité acceptée ne peut pas être saisie.
 
 ## M12 — Paiement
 

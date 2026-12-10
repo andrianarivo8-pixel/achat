@@ -10,6 +10,7 @@ $routes->post('deconnexion', 'AuthController::deconnexion', ['filter' => 'auth']
 
 $routes->get('mot-de-passe', 'AuthController::motDePasse', ['filter' => 'auth']);
 $routes->post('mot-de-passe', 'AuthController::changerMotDePasse', ['filter' => 'auth']);
+$routes->get('profil', 'AuthController::profil', ['filter' => 'auth']);
 
 $routes->group('delegations', ['filter' => 'auth'], static function (RouteCollection $routes): void {
     $routes->get('/', 'DelegationsController::index');
@@ -111,4 +112,14 @@ $routes->group('achats/receptions', ['filter' => 'permission:reception.consulter
     $routes->get('(:num)', 'ReceptionsController::afficher/$1');
     $routes->post('(:num)/valider', 'ReceptionsController::valider/$1', ['filter' => 'permission:reception.gerer']);
     $routes->post('(:num)/corriger', 'ReceptionsController::corriger/$1', ['filter' => 'permission:reception.gerer']);
+});
+
+$routes->group('achats/factures-fournisseur', ['filter' => 'permission:facture_fournisseur.consulter'], static function (RouteCollection $routes): void {
+    $routes->get('/', 'SupplierInvoicesController::index');
+    $routes->get('nouveau', 'SupplierInvoicesController::nouveau', ['filter' => 'permission:facture_fournisseur.saisir']);
+    $routes->post('/', 'SupplierInvoicesController::creer', ['filter' => 'permission:facture_fournisseur.saisir']);
+    $routes->get('(:num)', 'SupplierInvoicesController::afficher/$1');
+    $routes->post('(:num)/valider', 'SupplierInvoicesController::valider/$1', ['filter' => 'permission:facture_fournisseur.valider']);
+    $routes->post('(:num)/debloquer', 'SupplierInvoicesController::debloquer/$1', ['filter' => 'permission:facture_fournisseur.debloquer']);
+    $routes->post('(:num)/a-payer', 'SupplierInvoicesController::payer/$1', ['filter' => 'permission:facture_fournisseur.valider']);
 });

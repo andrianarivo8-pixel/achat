@@ -12,7 +12,7 @@ class ApprovalsController extends BaseController
     {
         $user=$this->user();
         $approbations=service('approvals')->aTraiter($user); foreach($approbations as &$approval)$approval['historique']=service('approvals')->historique((int)$approval['offre_id']);
-        return view('achats/approbations/index',['title'=>'Approbations à traiter','approbations'=>$approbations]);
+        return view('achats/approbations/index',['title'=>'Approbations à traiter','approbations'=>$approbations,'seuils'=>service('approvals')->seuils()]);
     }
 
     public function decider(int $id): RedirectResponse

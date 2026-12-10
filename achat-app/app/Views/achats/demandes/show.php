@@ -3,7 +3,7 @@
 <div class="d-flex justify-content-between"><h1><?= esc($demande['numero']) ?></h1><span class="badge text-bg-secondary align-self-center"><?= esc($demande['statut']) ?></span></div>
 <?php if (session('success')): ?><div class="alert alert-success"><?= esc(session('success')) ?></div><?php endif ?>
 <?php if (session('error')): ?><div class="alert alert-danger"><?= esc(session('error')) ?></div><?php endif ?>
-<p>Demandeur : <?= esc($demande['demandeur_nom'] ?? $demande['demandeur_id']) ?> · Centre : <?= esc($demande['centre_nom'] ?? '—') ?> · Justification : <?= esc($demande['justification'] ?? '') ?></p>
+<p>Demandeur : <?= esc($demande['demandeur_nom'] ?? $demande['demandeur_id']) ?> · Centre : <?= esc($demande['centre_nom'] ?? '—') ?> · Justification : <?= esc($demande['justification'] ?? '') ?></p><?php if ((float)($demande['montant_offre_retenue_ht'] ?? 0) > 0): ?><div class="alert alert-info"><strong>Montant de l’offre retenue :</strong> <?= number_format((float)$demande['montant_offre_retenue_ht'],2,',',' ') ?> Ar HT</div><?php endif ?>
 <table class="table"><thead><tr><th>Article</th><th>Libellé</th><th>Quantité</th><th>Unité</th></tr></thead><tbody>
 <?php foreach ($demande['lignes'] as $l): ?><tr><td><?= esc($l['article_code'] ?? '—') ?></td><td><?= esc($l['article_libelle'] ?? $l['libelle_libre'] ?? '') ?></td><td><?= esc($l['quantite']) ?></td><td><?= esc($l['unite_code']) ?></td></tr><?php endforeach ?>
 </tbody></table>

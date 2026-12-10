@@ -285,27 +285,27 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ## M11 – Achats 6 : facture fournisseur et rapprochement à 3 pièces
 
-☐ M11.1 BD + MOD : `supplier_invoices` (fournisseur, numéro fournisseur, dates, HT, TVA, TTC, statut), `supplier_invoice_lines` (réf. ligne de BC, quantité, prix, taux de TVA figé), `invoice_matches`
+[x] M11.1 BD + MOD : `supplier_invoices` (fournisseur, numéro fournisseur, dates, HT, TVA, TTC, statut), `supplier_invoice_lines` (réf. ligne de BC, quantité, prix, taux de TVA figé), `invoice_matches`
 
-☐ M11.2 SVC saisie de facture ; unicité `(fournisseur, numéro de facture)` (RG-F4) et alerte sur doublon probable (même montant, même date)
+[x] M11.2 SVC saisie de facture ; unicité `(fournisseur, numéro de facture)` (RG-F4) et alerte sur doublon probable (même montant, même date)
 
-☐ M11.3 SVC calcul HT, TVA, TTC par ligne avec arrondis cohérents (RG-F5)
+[x] M11.3 SVC calcul HT, TVA, TTC par ligne avec arrondis cohérents (RG-F5)
 
-☐ M11.4 SVC suivi des quantités déjà facturées par ligne de BC
+[x] M11.4 SVC suivi des quantités déjà facturées par ligne de BC
 
-☐ M11.5 SVC rapprochement à 3 pièces ligne par ligne (RG-F1) : quantité facturée comparée au cumul accepté − déjà facturé avec tolérance paramétrable de 0 à 2 % ; prix comparé au BC avec tolérance paramétrable de ±2 à ±5 %
+[x] M11.5 SVC rapprochement à 3 pièces ligne par ligne (RG-F1) : quantité facturée comparée au cumul accepté − déjà facturé avec tolérance paramétrable de 0 à 2 % ; prix comparé au BC avec tolérance paramétrable de ±2 à ±5 %
 
-☐ M11.6 SVC tolérances (RG-F2) : hors seuil → statut BLOQUEE avec détail des écarts ; exemple 55 acceptées / facture de 60 → 5 bloquées
+[x] M11.6 SVC tolérances (RG-F2) : hors seuil → statut BLOQUEE avec détail des écarts ; exemple 55 acceptées / facture de 60 → 5 bloquées
 
-☐ M11.7 SVC déblocage réservé à Finance (RG-F3) : exception motivée, ou demande d'avoir au fournisseur, ou rejet de la facture
+[x] M11.7 SVC déblocage réservé à Finance (RG-F3) : exception motivée, ou demande d'avoir au fournisseur, ou rejet de la facture
 
-☐ M11.8 SVC interdire la facturation tant qu'aucune quantité acceptée n'existe
+[x] M11.8 SVC interdire la facturation tant qu'aucune quantité acceptée n'existe
 
-☐ M11.9 SVC validation : VALIDEE → A\_PAYER (validation distincte du règlement, RG-F8)
+[x] M11.9 SVC validation : VALIDEE → A\_PAYER (validation distincte du règlement, RG-F8)
 
-☐ M11.10 VUE : saisie de facture, écran de rapprochement (BC / réception / facture côte à côte, écarts surlignés), liste des factures bloquées
+[x] M11.10 VUE : saisie de facture, écran de rapprochement (BC / réception / facture côte à côte, écarts affichés), liste des factures bloquées
 
-☐ M11.11 TST : 55 × 10 000 = 550 000 HT, 110 000 TVA, 660 000 TTC ; facture de 60 sur 55 bloquée ; doublon refusé ; utilisateur non Finance ne peut pas débloquer
+[x] M11.11 TST : 55 × 10 000 = 550 000 HT, 110 000 TVA, 660 000 TTC ; facture de 60 sur 55 bloquée ; doublon refusé ; utilisateur non Finance ne peut pas débloquer
 
 ## M12 – Achats 7 : paiement fournisseur
 

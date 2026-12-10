@@ -1,0 +1,6 @@
+<?= $this->extend('layouts/main') ?>
+<?= $this->section('content') ?>
+<h1 class="page-heading">Factures fournisseurs</h1>
+<?php if(service('authorization')->can(service('auth')->utilisateur(),'facture_fournisseur.saisir')): ?><h2 class="h5">BC avec quantités acceptées</h2><table class="table table-striped"><thead><tr><th>BC</th><th>Fournisseur</th><th>Quantité acceptée</th><th></th></tr></thead><tbody><?php foreach($bons as $bc): ?><tr><td><?= esc($bc['numero']) ?></td><td><?= esc($bc['fournisseur_nom']) ?></td><td><?= esc($bc['accepte']) ?></td><td><a class="btn btn-sm btn-primary" href="<?= site_url('achats/factures-fournisseur/nouveau?bc_id='.$bc['id']) ?>">Saisir une facture</a></td></tr><?php endforeach ?></tbody></table><?php endif ?>
+<h2 class="h5 mt-4">Factures saisies</h2><table class="table table-striped"><thead><tr><th>N° facture</th><th>Fournisseur</th><th>BC</th><th>TTC</th><th>Statut</th><th></th></tr></thead><tbody><?php foreach($factures as $f): ?><tr><td><?= esc($f['numero_facture']) ?></td><td><?= esc($f['fournisseur_nom']) ?></td><td><?= esc($f['bc_numero']??'—') ?></td><td><?= esc($f['total_ttc']) ?> Ar</td><td><?= esc($f['statut']) ?></td><td><a class="btn btn-sm btn-outline-primary" href="<?= site_url('achats/factures-fournisseur/'.$f['id']) ?>">Ouvrir</a></td></tr><?php endforeach ?></tbody></table>
+<?= $this->endSection() ?>

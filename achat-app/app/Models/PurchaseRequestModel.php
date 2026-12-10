@@ -23,7 +23,7 @@ class PurchaseRequestModel extends BaseAuditModel
     public function avecDetails(int $id): ?array
     {
         $demande = $this->db->table('demandes_achat d')
-            ->select('d.*, u.nom AS demandeur_nom, cc.code AS centre_code, cc.nom AS centre_nom, e.code AS entrepot_code, e.nom AS entrepot_nom')
+            ->select("d.*, u.nom AS demandeur_nom, cc.code AS centre_code, cc.nom AS centre_nom, e.code AS entrepot_code, e.nom AS entrepot_nom, COALESCE((SELECT SUM(lo.quantite * lo.prix_unitaire) FROM decisions_choix_offre dc JOIN lignes_offre lo ON lo.offre_id = dc.offre_retenue_id WHERE dc.demande_achat_id = d.id AND dc.id = (SELECT MAX(dc2.id) FROM decisions_choix_offre dc2 WHERE dc2.demande_achat_id = d.id AND dc2.offre_retenue_id IS NOT NULL)), 0) AS montant_offre_retenue_ht")
             ->join('utilisateurs u', 'u.id = d.demandeur_id', 'left')
             ->join('centres_cout cc', 'cc.id = d.centre_cout_id', 'left')
             ->join('entrepots e', 'e.id = d.entrepot_id', 'left')
