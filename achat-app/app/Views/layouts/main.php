@@ -27,7 +27,11 @@
         : array_map(static fn ($role) => $role['code'], $utilisateurConnecte['roles']);
     $menu = [
         ['label' => 'Accueil', 'url' => site_url('/'), 'roles' => []],
-        ['label' => 'Référentiels', 'url' => site_url('referentiels/articles'), 'roles' => ['ADMINISTRATEUR', 'SERVICE_ACHAT', 'COMMERCIAL', 'RESPONSABLE_STOCK']],
+        ['label' => 'Référentiels', 'url' => site_url('referentiels/articles'), 'roles' => ['ADMINISTRATEUR', 'SERVICE_ACHAT', 'COMMERCIAL', 'RESPONSABLE_STOCK'], 'children' => [
+            ['label' => 'Articles', 'url' => 'referentiels/articles'], ['label' => 'Unités', 'url' => 'referentiels/unites'], ['label' => 'Taux de TVA', 'url' => 'referentiels/taux-tva'],
+            ['label' => 'Centres de coût', 'url' => 'referentiels/centres-cout'], ['label' => 'Entrepôts', 'url' => 'referentiels/entrepots'], ['label' => 'Fournisseurs', 'url' => 'referentiels/fournisseurs'], ['label' => 'Clients', 'url' => 'referentiels/clients'],
+        ]],
+        ['label' => 'Stock', 'url' => site_url('stock'), 'roles' => ['ADMINISTRATEUR', 'SERVICE_ACHAT', 'MAGASINIER', 'COMMERCIAL', 'RESPONSABLE_STOCK']],
     ];
     ?>
     <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navigation principale">
@@ -40,7 +44,11 @@
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <?php foreach ($menu as $item): ?>
                         <?php if ($item['roles'] === [] || array_intersect($codesRoles, $item['roles']) !== []): ?>
-                            <li class="nav-item"><a class="nav-link" href="<?= esc($item['url']) ?>"><?= esc($item['label']) ?></a></li>
+                            <?php if (! empty($item['children'])): ?>
+                                <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><?= esc($item['label']) ?></a><ul class="dropdown-menu"><?php foreach ($item['children'] as $child): ?><li><a class="dropdown-item" href="<?= site_url($child['url']) ?>"><?= esc($child['label']) ?></a></li><?php endforeach ?></ul></li>
+                            <?php else: ?>
+                                <li class="nav-item"><a class="nav-link" href="<?= esc($item['url']) ?>"><?= esc($item['label']) ?></a></li>
+                            <?php endif ?>
                         <?php endif ?>
                     <?php endforeach ?>
                 </ul>

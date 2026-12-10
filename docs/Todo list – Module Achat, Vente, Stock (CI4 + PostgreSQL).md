@@ -155,23 +155,23 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ## M5 – Stock : mouvements et soldes
 
-☐ M5.1 BD : `stock_movements` (type, article, entrepôt, quantité signée, coût unitaire, document d'origine type + id, utilisateur, date), `stock_balances` (article, entrepôt, physique, réservé, quarantaine)
+[x] M5.1 BD : `stock_movements` (type, article, entrepôt, quantité signée, coût unitaire, document d'origine type + id, utilisateur, date), `stock_balances` (article, entrepôt, physique, réservé, quarantaine)
 
-☐ M5.2 Contraintes : quantités et coûts valides, `CHECK` stock physique ≥ 0, droits sans `UPDATE`/`DELETE` sur `stock_movements`
+[x] M5.2 Contraintes : quantités et coûts valides, `CHECK` stock physique ≥ 0, droits sans `UPDATE`/`DELETE` sur `stock_movements`
 
-☐ M5.3 SVC `StockService::enregistrerMouvement()` : verrouille la ligne de solde (`FOR UPDATE`), insère le mouvement, met à jour le solde, dans une transaction
+[x] M5.3 SVC `StockService::enregistrerMouvement()` : verrouille la ligne de solde (`FOR UPDATE`), insère le mouvement, met à jour le solde, dans une transaction
 
-☐ M5.4 SVC calcul du coût moyen pondéré (CMUP) à chaque entrée, par article et entrepôt ; stocker la valeur du stock (FIFO non activé en V1)
+[x] M5.4 SVC calcul du coût moyen pondéré (CMUP) à chaque entrée, par article et entrepôt ; stocker la valeur du stock (FIFO non activé en V1)
 
-☐ M5.5 SVC `StockService::disponible($article, $entrepot)` = physique − réservé (hors quarantaine)
+[x] M5.5 SVC `StockService::disponible($article, $entrepot)` = physique − réservé (hors quarantaine)
 
-☐ M5.6 Gérer le refus de sortie si stock insuffisant (`StockInsuffisant`), sauf paramètre explicite d'autorisation du négatif
+[x] M5.6 Gérer le refus de sortie si stock insuffisant (`StockInsuffisant`), sauf paramètre explicite d'autorisation du négatif
 
-☐ M5.7 SVC contre-passation : créer le mouvement inverse lié au mouvement d'origine pour corriger une erreur
+[x] M5.7 SVC contre-passation : créer le mouvement inverse lié au mouvement d'origine pour corriger une erreur
 
-☐ M5.8 CTL + VUE : consultation des soldes par article et entrepôt, historique des mouvements filtrable (document d'origine cliquable)
+[x] M5.8 CTL + VUE : consultation des soldes par article et entrepôt, historique des mouvements filtrable (document d'origine cliquable)
 
-☐ M5.9 Commande de vérification `spark stock:check` : le solde doit égaler la somme des mouvements
+[x] M5.9 Commande de vérification `spark stock:check` : le solde doit égaler la somme des mouvements
 
 ☐ M5.10 TST : entrée puis sortie, stock négatif refusé, deux sorties simultanées, cohérence solde = somme des mouvements
 

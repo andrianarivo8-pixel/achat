@@ -52,3 +52,11 @@ foreach (['unites', 'taux-tva', 'centres-cout', 'entrepots', 'articles', 'fourni
         $routes->post('importer', 'ReferentielsController::importer/'.$typeReferentiel, ['filter' => 'permission:referentiel.importer']);
     });
 }
+
+$routes->group('stock', ['filter' => 'permission:stock.consulter'], static function (RouteCollection $routes): void {
+    $routes->get('/', 'StockController::index');
+    $routes->get('mouvements', 'StockController::mouvements');
+    $routes->get('mouvement/nouveau', 'StockController::nouveau', ['filter' => 'permission:stock.sortie']);
+    $routes->post('mouvements', 'StockController::enregistrer', ['filter' => 'permission:stock.sortie']);
+    $routes->post('mouvements/(:num)/contrepasser', 'StockController::contrepasser/$1', ['filter' => 'permission:stock.sortie']);
+});

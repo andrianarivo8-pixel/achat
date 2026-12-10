@@ -217,6 +217,7 @@ class Permissions extends BaseConfig
                 'referentiel.consulter',
                 'referentiel.gerer',
                 'referentiel.importer',
+                'stock.consulter',
             ],
         ],
     ];

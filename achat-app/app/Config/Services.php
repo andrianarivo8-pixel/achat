@@ -90,6 +90,12 @@ class Services extends BaseService
         return new \App\Services\ReferentielService(db_connect());
     }
 
+    public static function stock(bool $getShared = true): \App\Services\StockService
+    {
+        if ($getShared) return static::getSharedInstance('stock');
+        return new \App\Services\StockService(db_connect());
+    }
+
     public static function piecesJointes(bool $getShared = true): \App\Services\PiecesJointesService
     {
         if ($getShared) {
