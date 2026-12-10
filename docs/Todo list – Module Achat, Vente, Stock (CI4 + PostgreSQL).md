@@ -4,7 +4,7 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 **Comment lire cette liste.** Chaque module est petit et livrable seul. Les modules sont ordonnés par dépendance : ne pas commencer un module tant que ceux dont il dépend ne sont pas terminés. Dans chaque module : ☐ = tâche à cocher. Convention de tâche type : **BD** (migration), **MOD** (model/entity), **SVC** (service métier), **CTL** (controller + route + filter), **VUE** (écran), **TST** (tests).
 
-**Définition de « terminé » (DoD) pour chaque module :**
+**Définition de « terminé » (DoD) pour chaque module :** (DoD = Definition of Done - à faire après chaque module)
 
 - ☐ Migration exécutable en up et en down sans erreur
 - ☐ Règles de gestion (RG) du cahier des charges implémentées dans le Service, pas dans le Controller
