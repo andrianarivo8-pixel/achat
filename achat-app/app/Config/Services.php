@@ -124,6 +124,18 @@ class Services extends BaseService
         return new \App\Services\SalesQuoteService();
     }
 
+    public static function ventesStock(bool $getShared = true): \App\Services\SalesFulfillmentService
+    {
+        if ($getShared) return static::getSharedInstance('ventesStock');
+        return new \App\Services\SalesFulfillmentService();
+    }
+
+    public static function facturationClient(bool $getShared = true): \App\Services\CustomerBillingService
+    {
+        if ($getShared) return static::getSharedInstance('facturationClient');
+        return new \App\Services\CustomerBillingService();
+    }
+
     public static function referentiels(bool $getShared = true): \App\Services\ReferentielService
     {
         if ($getShared) {

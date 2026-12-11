@@ -233,6 +233,18 @@ Remise supérieure au seuil : résultat attendu envoi bloqué jusqu’à l’app
 
 Après acceptation, cliquer **Créer la commande**. Résultat attendu : commande client créée avec les lignes, prix et TVA copiés. Imprimer le devis depuis sa fiche.
 
+Pour M15, avec **COMMERCIAL**, menu **Ventes → Préparation / livraisons**. Sur une commande `CONFIRMEE`, choisir un entrepôt et cliquer **Réserver**. Résultat attendu : statut `RESERVEE`, stock réservé augmenté et disponible diminué.
+
+Deux commandes concurrentes ne peuvent pas réserver plus que `physique − réservé`. Créer une livraison, saisir une quantité partielle puis valider. Résultat attendu : sortie stock, réservation réduite et commande `PARTIELLEMENT_LIVREE`; la dernière livraison donne `LIVREE`.
+
+Valider deux fois la même livraison : un seul mouvement de sortie. Annuler une commande réservée : réservation libérée et statut `ANNULEE`.
+
+Pour M16, avec **COMMERCIAL**, menu **Ventes → Facturation / encaissements**. Créer une facture depuis une commande livrée. Résultat attendu : seules les quantités livrées sont facturées ; une seconde facture ne reprend que le reliquat livré.
+
+Avec **FINANCE**, affecter un encaissement partiel. Résultat attendu : facture `PARTIELLEMENT_PAYEE`, puis `SOLDEE` après le solde. Affectation supérieure au solde : refus.
+
+Créer un retour client inférieur ou égal au livré. Résultat attendu : entrée de stock et avoir client. Retour supérieur au livré : refus. Annuler une facture : avoir créé et facture `ANNULEE`, sans suppression.
+
 Avec Commercial : devis, commande, plafond, réservation, livraison partielle, facture sur livré, encaissement, retour et avoir.
 
 ## M17 à M18 — Stock avancé et inventaire

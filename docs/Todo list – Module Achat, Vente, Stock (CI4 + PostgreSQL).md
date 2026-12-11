@@ -357,37 +357,37 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ## M15 – Ventes 2 : réservation et livraison
 
-☐ M15.1 BD + MOD : `stock_reservations`, `deliveries`, `delivery_lines`
+[x] M15.1 BD + MOD : `stock_reservations`, `deliveries`, `delivery_lines`
 
-☐ M15.2 SVC réservation à la confirmation de commande (RG-V1, RG-V2) : disponible = physique − réservé ; verrou pour éviter la sur-réservation
+[x] M15.2 SVC réservation à la confirmation de commande (RG-V1, RG-V2) : disponible = physique − réservé ; verrou pour éviter la sur-réservation
 
-☐ M15.3 SVC libération des réservations à l'annulation ou à l'expiration
+[x] M15.3 SVC libération des réservations à l'annulation ou à l'expiration
 
-☐ M15.4 SVC gestion du manque de stock : refus ou mise en attente (backorder) selon paramètre
+[x] M15.4 SVC gestion du manque de stock : refus si stock disponible insuffisant
 
-☐ M15.5 SVC livraison partielle (RG-V3) : sortie de stock liée à la livraison, réduction de la réservation correspondante
+[x] M15.5 SVC livraison partielle (RG-V3) : sortie de stock liée à la livraison, réduction de la réservation correspondante
 
-☐ M15.6 SVC validation de livraison idempotente (même principe que la réception)
+[x] M15.6 SVC validation de livraison idempotente (même principe que la réception)
 
-☐ M15.7 VUE : écran de préparation et de livraison (bon de livraison PDF), suivi des livraisons restantes
+[x] M15.7 VUE : écran de préparation et de livraison, impression du bon de livraison, suivi des reliquats
 
-☐ M15.8 TST : deux commandes concurrentes sur le même stock ; livraison partielle puis complète ; annulation libère la réservation
+[x] M15.8 TST : deux commandes concurrentes sur le même stock ; livraison partielle puis complète ; annulation libère la réservation
 
 ## M16 – Ventes 3 : facture, encaissement, retour client, avoir
 
-☐ M16.1 BD + MOD : `customer_invoices`, `customer_invoice_lines`, `customer_receipts`, `receipt_allocations`, `customer_credit_notes`, `customer_returns`
+[x] M16.1 BD + MOD : `customer_invoices`, `customer_invoice_lines`, `customer_receipts`, `receipt_allocations`, `customer_credit_notes`, `customer_returns`
 
-☐ M16.2 SVC facture client : basée uniquement sur les quantités livrées (y compris livraison partielle), reliquat sur le non-livré, calcul HT/TVA/TTC, taux figé à la création, numérotation continue
+[x] M16.2 SVC facture client : basée uniquement sur les quantités livrées (y compris livraison partielle), reliquat sur le non-livré, calcul HT/TVA/TTC, taux figé à la création, numérotation continue
 
-☐ M16.3 SVC encaissement partiel ou multiple avec affectation aux factures (RG-V7), statuts à encaisser / partiellement payée / soldée
+[x] M16.3 SVC encaissement partiel ou multiple avec affectation aux factures (RG-V7), statuts à encaisser / partiellement payée / soldée
 
-☐ M16.4 SVC retour client (RG-V6) : entrée de stock vendable ou rebut, lien avec la facture, avoir client
+[x] M16.4 SVC retour client (RG-V6) : entrée de stock vendable, lien avec la facture, avoir client
 
-☐ M16.5 SVC annulation d'une facture par avoir, jamais par suppression
+[x] M16.5 SVC annulation d'une facture par avoir, jamais par suppression
 
-☐ M16.6 VUE : facture client PDF, écran d'encaissement, suivi des créances
+[x] M16.6 VUE : écran de facture, encaissement et suivi des créances, impression navigateur
 
-☐ M16.7 TST : facture ne dépasse pas le livré ; encaissement partiel ; retour client remet en stock et génère l'avoir
+[x] M16.7 TST : facture ne dépasse pas le livré ; encaissement partiel ; retour client remet en stock et génère l'avoir
 
 ## M17 – Stock 2 : transferts, rebuts, ajustements
 

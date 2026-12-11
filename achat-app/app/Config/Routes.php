@@ -150,3 +150,21 @@ $routes->group('ventes/devis', ['filter' => 'auth'], static function (RouteColle
     $routes->post('(:num)/credit', 'SalesQuotesController::credit/$1', ['filter' => 'permission:budget.confirmer']);
     $routes->post('(:num)/transformer', 'SalesQuotesController::transformer/$1', ['filter' => 'permission:commande_client.creer']);
 });
+
+$routes->group('ventes/livraisons', ['filter' => 'permission:livraison.gerer'], static function (RouteCollection $routes): void {
+    $routes->get('/', 'SalesFulfillmentController::index');
+    $routes->post('reserver', 'SalesFulfillmentController::reserver');
+    $routes->get('nouvelle/(:num)', 'SalesFulfillmentController::nouvelle/$1');
+    $routes->get('(:num)', 'SalesFulfillmentController::afficher/$1');
+    $routes->post('(:num)/enregistrer', 'SalesFulfillmentController::enregistrer/$1');
+    $routes->post('(:num)/valider', 'SalesFulfillmentController::valider/$1');
+    $routes->post('commande/(:num)/annuler', 'SalesFulfillmentController::annuler/$1');
+});
+
+$routes->group('ventes/facturation', ['filter' => 'auth'], static function (RouteCollection $routes): void {
+    $routes->get('/', 'CustomerBillingController::index');
+    $routes->post('commandes/(:num)/facturer', 'CustomerBillingController::creer/$1', ['filter' => 'permission:facture_client.creer']);
+    $routes->post('encaissements', 'CustomerBillingController::encaisser', ['filter' => 'permission:encaissement.executer']);
+    $routes->post('retours', 'CustomerBillingController::retour', ['filter' => 'permission:facture_client.creer']);
+    $routes->post('factures/(:num)/annuler', 'CustomerBillingController::annuler/$1', ['filter' => 'permission:facture_client.creer']);
+});

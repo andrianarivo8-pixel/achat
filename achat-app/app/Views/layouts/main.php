@@ -48,6 +48,8 @@
         ['label' => 'Ventes', 'url' => site_url('ventes/devis'), 'roles' => ['COMMERCIAL', 'FINANCE'], 'children' => [
             ['label' => 'Devis clients', 'url' => 'ventes/devis', 'roles' => ['COMMERCIAL', 'FINANCE']],
             ['label' => 'Nouveau devis', 'url' => 'ventes/devis/nouveau', 'roles' => ['COMMERCIAL']],
+            ['label' => 'Préparation / livraisons', 'url' => 'ventes/livraisons', 'roles' => ['COMMERCIAL']],
+            ['label' => 'Facturation / encaissements', 'url' => 'ventes/facturation', 'roles' => ['COMMERCIAL', 'FINANCE']],
         ]],
     ];
     ?>
