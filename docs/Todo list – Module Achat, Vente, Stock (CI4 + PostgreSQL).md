@@ -407,23 +407,23 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ## M18 – Inventaire
 
-☐ M18.1 BD + MOD : `inventory_sessions`, `inventory_counts`, `inventory_variances`
+☑ M18.1 BD + MOD : `inventory_sessions`, `inventory_counts`, `inventory_variances`
 
-☐ M18.2 SVC ouverture de session : périmètre (entrepôt ou famille), photo du stock théorique (RG-S6)
+☑ M18.2 SVC ouverture de session : périmètre (entrepôt ou famille), photo du stock théorique (RG-S6)
 
 ☐ M18.3 SVC saisie des comptages à l'aveugle (le compteur ne voit pas le théorique) ; possibilité de plusieurs compteurs
 
-☐ M18.4 SVC rapprochement : écart = compté − théorique, valorisation de l'écart
+☑ M18.4 SVC rapprochement : écart = compté − théorique, valorisation de l'écart
 
 ☐ M18.5 SVC recomptage obligatoire au-delà du seuil d'écart
 
 ☐ M18.6 SVC gestion des mouvements survenus pendant le comptage (gel de l'entrepôt ou ajustement par rapport à la date de comptage)
 
-☐ M18.7 SVC approbation (le compteur ne peut pas approuver) puis génération automatique d'un mouvement correctif par écart
+☑ M18.7 SVC approbation (le compteur ne peut pas approuver) puis génération automatique d'un mouvement correctif par écart
 
-☐ M18.8 SVC clôture de session et verrouillage
+☑ M18.8 SVC clôture de session et verrouillage
 
-☐ M18.9 VUE : feuille de comptage imprimable et saisie, écran des écarts, approbation
+☑ M18.9 VUE : feuille de comptage imprimable et saisie, écran des écarts, approbation
 
 ☐ M18.10 TST : un inventaire approuvé génère exactement un mouvement correctif par écart ; approbation par le compteur refusée ; recomptage déclenché au-delà du seuil
 

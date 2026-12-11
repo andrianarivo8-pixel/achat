@@ -69,6 +69,12 @@ $routes->group('stock', ['filter' => 'permission:stock.consulter'], static funct
     $routes->post('operations/ajustement', 'StockOperationsController::creerAjustement', ['filter' => 'permission:stock.ajustement.demander']);
     $routes->post('operations/ajustement/(:num)/approuver', 'StockOperationsController::approuverAjustement/$1', ['filter' => 'permission:stock.ajustement.approuver']);
     $routes->post('operations/quarantaine', 'StockOperationsController::quarantaine', ['filter' => 'permission:stock.sortie']);
+    $routes->get('inventaires', 'InventoryController::index', ['filter' => 'permission:stock.consulter']);
+    $routes->post('inventaires', 'InventoryController::ouvrir', ['filter' => 'permission:inventaire.realiser']);
+    $routes->get('inventaires/(:num)/compter', 'InventoryController::compter/$1', ['filter' => 'permission:inventaire.realiser']);
+    $routes->post('inventaires/(:num)/compter', 'InventoryController::enregistrerComptage/$1', ['filter' => 'permission:inventaire.realiser']);
+    $routes->post('inventaires/(:num)/rapprocher', 'InventoryController::rapprocher/$1', ['filter' => 'permission:inventaire.realiser']);
+    $routes->post('inventaires/(:num)/approuver', 'InventoryController::approuver/$1', ['filter' => 'permission:inventaire.approuver']);
 });
 
 $routes->group('achats/demandes', ['filter' => 'permission:demande_achat.consulter'], static function (RouteCollection $routes): void {

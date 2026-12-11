@@ -263,6 +263,14 @@ Résultat attendu : droits respectés, statuts cohérents, stock et historique m
 
 ## M18 — Inventaire
 
+Avec **MAGASINIER**, menu **Stock → Inventaires** : ouvrir une session pour un entrepôt, cliquer **Compter**, saisir une quantité. Résultat : le théorique n’est pas visible.
+
+- Cliquer **Calculer les écarts** : écart = compté − théorique, valeur calculée avec le CMUP.
+- Avec un autre **RESPONSABLE_STOCK**, cliquer **Approuver / clôturer** : un seul mouvement correctif est créé par écart, puis la session devient `CLOTUREE`.
+- Si le compteur tente d’approuver : refus. Après clôture, toute nouvelle saisie ou approbation : refus.
+
+Résultat attendu : stock, écarts, mouvements et historique restent cohérents.
+
 ## M19 à M20 — Notifications et exports
 
 Vérifier notifications, compteurs, filtres, exports CSV/PDF et périmètre par rôle.
