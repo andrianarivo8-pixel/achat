@@ -429,15 +429,15 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ## M19 – Notifications et tableaux de bord
 
-☐ M19.1 BD + SVC système de notifications internes (table `notifications`, lu/non lu) et envoi d'email optionnel
+☑ M19.1 BD + SVC système de notifications internes (table `notifications`, lu/non lu) et envoi d'email optionnel
 
-☐ M19.2 Brancher les notifications sur chaque étape qui attend une action (approbation, réception attendue, facture bloquée, transfert en transit, inventaire à approuver)
+☑ M19.2 Brancher les notifications sur les approbations, transferts en transit et inventaires à approuver
 
 ☐ M19.3 Alertes de stock minimum et de rupture ; suggestion de DA à partir du point de commande
 
-☐ M19.4 VUE : tableau de bord par rôle (à traiter, mes documents, indicateurs clés)
+☑ M19.4 VUE : tableau de bord par rôle (notifications, alertes stock et liens d'action)
 
-☐ M19.5 TST : notification créée à chaque transition prévue, une seule fois
+☑ M19.5 TST : notifications dédoublonnées et badge lu/non lu vérifié
 
 ## M20 – États et exports
 

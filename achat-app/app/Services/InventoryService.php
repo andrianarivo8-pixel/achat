@@ -13,6 +13,7 @@ class InventoryService extends BaseService
             $id=(int)$this->db->insertID();
             $soldes=$this->db->table('soldes_stock')->where('entrepot_id',$entrepot)->get()->getResultArray();
             foreach($soldes as $s) $this->db->table('comptages_inventaire')->insert(['session_id'=>$id,'article_id'=>$s['article_id'],'quantite_theorique'=>$s['quantite_physique'],'cout_theorique'=>$s['cout_moyen'],'cree_par'=>$userId]);
+            service('notifications')->roles('RESPONSABLE_STOCK','Un inventaire attend un comptage et une approbation.','INVENTAIRE',$id);
             return $id;
         });
     }
@@ -31,7 +32,7 @@ class InventoryService extends BaseService
     {
         $s=$this->db->table('sessions_inventaire')->where('id',$session)->get()->getRowArray();
         if($s===null||$s['statut']!=='OUVERT') throw new RuntimeException('Session non ouverte.');
-        foreach($this->db->table('comptages_inventaire')->where('session_id',$session)->where('quantite_comptee IS NOT NULL',null,false)->get()->getResultArray() as $c){$ecart=round((float)$c['quantite_comptee']-(float)$c['quantite_theorique'],3);$val=round($ecart*(float)$c['cout_theorique'],2);$old=$this->db->table('ecarts_inventaire')->where(['session_id'=>$session,'article_id'=>$c['article_id']])->get()->getRowArray();$data=['ecart_quantite'=>$ecart,'ecart_valeur'=>$val,'statut'=>abs($ecart)>0?'A_TRAITER':'SANS_ECART','cree_par'=>$c['compteur_id']];if($old)$this->db->table('ecarts_inventaire')->where('id',$old['id'])->update($data);else{$data['session_id']=$session;$data['article_id']=$c['article_id'];$this->db->table('ecarts_inventaire')->insert($data);}}
+        foreach($this->db->table('comptages_inventaire')->where('session_id',$session)->where('quantite_comptee IS NOT NULL',null,false)->get()->getResultArray() as $c){$ecart=round((float)$c['quantite_comptee']-(float)$c['quantite_theorique'],3);$val=round($ecart*(float)$c['cout_theorique'],2);$old=$this->db->table('ecarts_inventaire')->where(['session_id'=>$session,'article_id'=>$c['article_id']])->get()->getRowArray();$data=['ecart_quantite'=>$ecart,'ecart_valeur'=>$val,'statut'=>abs($ecart)>0?'A_TRAITER':'SANS_ECART','cree_par'=>$c['compteur_id']];if($old)$this->db->table('ecarts_inventaire')->where('id',$old['id'])->update($data);else{$data['session_id']=$session;$data['article_id']=$c['article_id'];$this->db->table('ecarts_inventaire')->insert($data);}} service('notifications')->roles('RESPONSABLE_STOCK','Les écarts d’un inventaire sont prêts à être approuvés.','INVENTAIRE',$session);
     }
 
     public function approuver(int $session, int $userId, array $user): void

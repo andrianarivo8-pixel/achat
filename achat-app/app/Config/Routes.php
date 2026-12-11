@@ -39,7 +39,11 @@ $routes->group('admin', ['filter' => 'auth'], static function (RouteCollection $
     });
 });
 
-$routes->get('/', 'Home::index', ['filter' => 'auth']);
+$routes->get('/', 'DashboardController::index', ['filter' => 'auth']);
+$routes->group('notifications', ['filter' => 'auth'], static function (RouteCollection $routes): void {
+    $routes->get('/', 'NotificationsController::index');
+    $routes->post('(:num)/lire', 'NotificationsController::lire/$1');
+});
 
 foreach (['unites', 'taux-tva', 'centres-cout', 'entrepots', 'articles', 'fournisseurs', 'clients'] as $typeReferentiel) {
     $routes->group('referentiels/'.$typeReferentiel, ['filter' => 'permission:referentiel.consulter'], static function (RouteCollection $routes) use ($typeReferentiel): void {

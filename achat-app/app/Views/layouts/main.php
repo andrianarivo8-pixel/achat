@@ -83,6 +83,7 @@
                             <li class="nav-item"><a class="nav-link" href="<?= esc(site_url('admin/audit')) ?>">Journal d'audit</a></li>
                         <?php endif ?>
                         <li class="nav-item"><a class="nav-link" href="<?= esc(site_url('delegations')) ?>">Délégations</a></li>
+                        <li class="nav-item"><a class="nav-link" href="<?= esc(site_url('notifications')) ?>">Notifications<?php $nbNotifications=service('notifications')->liste((int)$utilisateurConnecte['id'],true); if(count($nbNotifications)>0): ?> <span class="badge text-bg-warning"><?= count($nbNotifications) ?></span><?php endif ?></a></li>
                         <li class="nav-item"><a class="nav-link" href="<?= esc(site_url('profil')) ?>"><?= esc($utilisateurConnecte['nom']) ?> <small>(<?= esc($codesRoles[0] ?? 'Utilisateur') ?>)</small></a></li>
                         <li class="nav-item">
                             <?= form_open(site_url('deconnexion'), ['class' => 'd-inline']) ?>

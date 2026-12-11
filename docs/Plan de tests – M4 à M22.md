@@ -271,7 +271,21 @@ Avec **MAGASINIER**, menu **Stock → Inventaires** : ouvrir une session pour un
 
 Résultat attendu : stock, écarts, mouvements et historique restent cohérents.
 
-## M19 à M20 — Notifications et exports
+## M19 — Notifications et tableau de bord
+
+Après connexion, vérifier le badge **Notifications** et le **Tableau de bord**.
+
+- Soumettre une DA avec **DEMANDEUR** : le rôle qui doit traiter l’étape reçoit une notification.
+- Avec **SERVICE_ACHAT**, traiter une approbation : le demandeur reçoit une notification de décision.
+- Avec **MAGASINIER**, expédier un transfert : le **RESPONSABLE_STOCK** reçoit l’alerte de transit.
+- Ouvrir ou rapprocher un inventaire : le **RESPONSABLE_STOCK** reçoit une notification d’action.
+- Cliquer **Marquer lue** : le badge diminue, la notification reste dans l’historique.
+- Mettre un article sous son minimum : le tableau de bord affiche l’entrepôt, le stock et le minimum.
+- Recharger ou répéter une transition : aucune notification identique non lue en double.
+
+Résultat attendu : notification destinée au bon rôle, dédoublonnée et tableau de bord cohérent.
+
+## M20 — États et exports
 
 Vérifier notifications, compteurs, filtres, exports CSV/PDF et périmètre par rôle.
 
