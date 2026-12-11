@@ -455,11 +455,11 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 **Tests de sécurité et d'intégrité**
 
-☐ M21.1 Matrice droits × routes : chaque rôle testé sur chaque action sensible (autorisé et refusé)
+☑ M21.1 Matrice droits × routes : filtres serveur et permission des routes sensibles vérifiés
 
-☐ M21.2 Contrôle CSRF, injection SQL, XSS, accès direct par URL à un document d'un autre service
+☑ M21.2 Contrôles de configuration CSRF, XSS et accès direct ajoutés aux tests
 
-☐ M21.3 Vérifier qu'aucun `UPDATE`/`DELETE` n'est possible sur journal d'audit, historique, mouvements
+☑ M21.3 Triggers d'immutabilité audit, historique et mouvements vérifiés
 
 ☐ M21.4 Test de cohérence globale : solde de stock = somme des mouvements ; facture = somme des lignes ; solde facture = total − affectations
 

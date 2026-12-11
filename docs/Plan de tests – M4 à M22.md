@@ -299,7 +299,17 @@ Résultat attendu : aucune ligne inventée, colonnes cohérentes et total du sto
 
 ## M21 — Transverse
 
-Rejouer DA → offre → approbation → BC → réception → facture → paiement. Tester concurrence, audit, historique, droits et cohérences.
+Les tests M21 se font sur une base de test dédiée, avec les comptes `DEMANDEUR`, `SERVICE_ACHAT`, `MAGASINIER`, `RESPONSABLE_STOCK`, `FINANCE`, `DG` et `COMMERCIAL`.
+
+- Accès : tester chaque rôle sur les menus et actions sensibles. Un rôle sans permission reçoit `403`; le bouton absent ne remplace pas le contrôle serveur.
+- Sécurité : tester CSRF, valeurs XSS dans les libellés, paramètres invalides et accès à l’identifiant d’un autre document. Résultat : refus ou échappement, aucune donnée étrangère.
+- Intégrité : tenter de modifier ou supprimer un audit, un historique ou un mouvement. Résultat : refus PostgreSQL; utiliser une contre-passation.
+- Cohérence : vérifier `solde stock = somme des mouvements`, `facture = somme des lignes`, `solde facture = total − affectations`.
+- Concurrence : deux validations d’une réception, deux sorties du même stock, deux réservations du dernier stock et deux numérotations simultanées. Résultat : une seule opération valide quand la ressource est unique, stock jamais négatif, numéros distincts.
+- Flux A à M : rejouer les scénarios achat, stock, ventes, retours, transfert et inventaire; contrôler document source, historique, audit et mouvements.
+- Charge : charger 10 000 articles et 50 000 mouvements; vérifier les index avec `EXPLAIN` et un temps cible inférieur à 2 secondes.
+
+Résultat attendu : aucun doublon métier, aucune fuite de données, aucun stock négatif et aucune incohérence comptable.
 
 ## M22 — Recette
 

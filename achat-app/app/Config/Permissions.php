@@ -26,6 +26,7 @@ class Permissions extends BaseConfig
         'roles.gerer'                   => 'Gérer les rôles et permissions',
         'parametres.gerer'              => 'Gérer les paramètres de l\'application',
         'audit.consulter'               => 'Consulter le journal d\'audit',
+        'rapport.consulter'             => 'Consulter les états et exports',
         'delegation.gerer'              => 'Gérer toutes les délégations',
 
         // Achats
@@ -143,6 +144,7 @@ class Permissions extends BaseConfig
                 'referentiel.consulter',
                 'referentiel.gerer',
                 'referentiel.importer',
+                'rapport.consulter',
             ],
         ],
         'FINANCE' => [
@@ -159,6 +161,7 @@ class Permissions extends BaseConfig
                 'paiement.fournisseur.executer',
                 'encaissement.executer',
                 'document.arbitrer',
+                'rapport.consulter',
             ],
         ],
         'DG' => [
@@ -174,6 +177,7 @@ class Permissions extends BaseConfig
                 'facture_fournisseur.consulter',
                 'facture_fournisseur.debloquer',
                 'audit.consulter',
+                'rapport.consulter',
             ],
         ],
         'COMMERCIAL' => [
@@ -191,6 +195,7 @@ class Permissions extends BaseConfig
                 'stock.consulter',
                 'article.consulter',
                 'referentiel.consulter',
+                'rapport.consulter',
             ],
         ],
         'RESPONSABLE_STOCK' => [
@@ -211,6 +216,7 @@ class Permissions extends BaseConfig
                 'reception.consulter',
                 'article.consulter',
                 'referentiel.consulter',
+                'rapport.consulter',
             ],
         ],
         'ADMINISTRATEUR' => [
@@ -228,6 +234,7 @@ class Permissions extends BaseConfig
                 'referentiel.importer',
                 'stock.consulter',
                 'demande_achat.consulter',
+                'rapport.consulter',
             ],
         ],
     ];

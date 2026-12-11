@@ -44,7 +44,7 @@ $routes->group('notifications', ['filter' => 'auth'], static function (RouteColl
     $routes->get('/', 'NotificationsController::index');
     $routes->post('(:num)/lire', 'NotificationsController::lire/$1');
 });
-$routes->group('rapports', ['filter' => 'auth'], static function (RouteCollection $routes): void {
+$routes->group('rapports', ['filter' => 'permission:rapport.consulter'], static function (RouteCollection $routes): void {
     $routes->get('/', 'ReportsController::index');
     $routes->get('csv', 'ReportsController::csv');
 });
