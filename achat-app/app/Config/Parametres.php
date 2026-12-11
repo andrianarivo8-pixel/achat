@@ -44,6 +44,13 @@ class Parametres extends BaseConfig
                 'ecart_offre_delai_jours_dg' => ['libelle' => 'Écart de délai arbitrage DG (jours)', 'type' => 'entier', 'min' => 0, 'max' => 365, 'defaut' => '15'],
             ],
         ],
+        'ventes' => [
+            'libelle' => 'Ventes',
+            'description' => 'Seuil de remise commerciale sans approbation.',
+            'parametres' => [
+                'remise_max_sans_approbation_pct' => ['libelle' => 'Remise maximale sans approbation (%)', 'type' => 'decimal', 'min' => 0, 'max' => 100, 'defaut' => '5'],
+            ],
+        ],
         'facturation' => [
             'libelle'     => 'Tolérances de facture',
             'description' => 'Écarts acceptés entre la commande, la réception et la facture fournisseur.',

@@ -45,6 +45,10 @@
         ['label' => 'Stock', 'url' => site_url('stock'), 'roles' => ['ADMINISTRATEUR', 'SERVICE_ACHAT', 'MAGASINIER', 'COMMERCIAL', 'RESPONSABLE_STOCK'], 'children' => [
             ['label' => 'Soldes', 'url' => 'stock'], ['label' => 'Mouvements', 'url' => 'stock/mouvements'], ['label' => 'Nouveau mouvement', 'url' => 'stock/mouvement/nouveau', 'roles' => ['MAGASINIER', 'RESPONSABLE_STOCK']],
         ]],
+        ['label' => 'Ventes', 'url' => site_url('ventes/devis'), 'roles' => ['COMMERCIAL', 'FINANCE'], 'children' => [
+            ['label' => 'Devis clients', 'url' => 'ventes/devis', 'roles' => ['COMMERCIAL', 'FINANCE']],
+            ['label' => 'Nouveau devis', 'url' => 'ventes/devis/nouveau', 'roles' => ['COMMERCIAL']],
+        ]],
     ];
     ?>
     <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navigation principale">

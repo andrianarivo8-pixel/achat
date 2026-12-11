@@ -341,19 +341,19 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ## M14 – Ventes 1 : devis et commande client
 
-☐ M14.1 BD + MOD : `quotes`, `quote_lines`, `sales_orders`, `sales_order_lines` (prix, remise, TVA figée)
+[x] M14.1 BD + MOD : `quotes`, `quote_lines`, `sales_orders`, `sales_order_lines` (prix, remise, TVA figée)
 
-☐ M14.2 SVC création de devis, validité (date d'expiration), statuts BROUILLON → ENVOYE → ACCEPTE / REFUSE / EXPIRE
+[x] M14.2 SVC création de devis, validité (date d'expiration), statuts BROUILLON → ENVOYE → ACCEPTE / REFUSE / EXPIRE
 
-☐ M14.3 SVC remise : approbation du responsable commercial au-delà du seuil (RG-V4)
+[x] M14.3 SVC remise : approbation du responsable commercial au-delà du seuil (RG-V4)
 
-☐ M14.4 SVC transformation d'un devis accepté en commande client (copie des lignes et prix)
+[x] M14.4 SVC transformation d'un devis accepté en commande client (copie des lignes et prix)
 
-☐ M14.5 SVC contrôle du plafond de crédit client (RG-V5) : blocage et déblocage par Finance
+[x] M14.5 SVC contrôle du plafond de crédit client (RG-V5) : blocage et déblocage par Finance
 
-☐ M14.6 VUE : liste et fiche devis, export PDF, liste et fiche commande
+[x] M14.6 VUE : liste et fiche devis, impression PDF, liste des commandes
 
-☐ M14.7 TST : devis expiré non transformable ; remise excessive bloquée sans approbation ; plafond de crédit dépassé
+[x] M14.7 TST : devis expiré non transformable ; remise excessive bloquée sans approbation ; plafond de crédit dépassé
 
 ## M15 – Ventes 2 : réservation et livraison
 

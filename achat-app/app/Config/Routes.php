@@ -138,3 +138,15 @@ $routes->group('achats/retours-fournisseur', ['filter' => 'permission:reception.
     $routes->get('(:num)', 'SupplierReturnsController::afficher/$1');
     $routes->post('(:num)/valider', 'SupplierReturnsController::valider/$1');
 });
+
+$routes->group('ventes/devis', ['filter' => 'auth'], static function (RouteCollection $routes): void {
+    $routes->get('/', 'SalesQuotesController::index');
+    $routes->get('nouveau', 'SalesQuotesController::nouveau', ['filter' => 'permission:devis.creer']);
+    $routes->post('/', 'SalesQuotesController::creer', ['filter' => 'permission:devis.creer']);
+    $routes->get('(:num)', 'SalesQuotesController::afficher/$1');
+    $routes->post('(:num)/envoyer', 'SalesQuotesController::envoyer/$1', ['filter' => 'permission:devis.creer']);
+    $routes->post('(:num)/accepter', 'SalesQuotesController::accepter/$1', ['filter' => 'permission:devis.creer']);
+    $routes->post('(:num)/remise', 'SalesQuotesController::remise/$1', ['filter' => 'permission:devis.creer']);
+    $routes->post('(:num)/credit', 'SalesQuotesController::credit/$1', ['filter' => 'permission:budget.confirmer']);
+    $routes->post('(:num)/transformer', 'SalesQuotesController::transformer/$1', ['filter' => 'permission:commande_client.creer']);
+});

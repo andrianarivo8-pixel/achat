@@ -187,6 +187,7 @@ class Permissions extends BaseConfig
                 'livraison.gerer',
                 'facture_client.creer',
                 'remise.demander',
+                'remise.approuver',
                 'stock.consulter',
                 'article.consulter',
                 'referentiel.consulter',

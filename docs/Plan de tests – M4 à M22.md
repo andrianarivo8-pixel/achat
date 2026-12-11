@@ -225,6 +225,14 @@ Choisir une facture et valider le retour. Résultat attendu : un avoir fournisse
 
 ## M14 à M16 — Ventes
 
+Compte **COMMERCIAL** : menu **Ventes → Nouveau devis**, choisir un client, une validité et une ligne. Résultat attendu : devis `BROUILLON` avec HT, TVA et TTC calculés.
+
+Cliquer **Envoyer**, puis **Accepter**. Résultat attendu : `ENVOYE`, puis `ACCEPTE`. Un devis expiré passe `EXPIRE` et ne peut pas devenir une commande.
+
+Remise supérieure au seuil : résultat attendu envoi bloqué jusqu’à l’approbation commerciale. Plafond client dépassé : résultat attendu blocage crédit ; seul **FINANCE** peut débloquer avec motif.
+
+Après acceptation, cliquer **Créer la commande**. Résultat attendu : commande client créée avec les lignes, prix et TVA copiés. Imprimer le devis depuis sa fiche.
+
 Avec Commercial : devis, commande, plafond, réservation, livraison partielle, facture sur livré, encaissement, retour et avoir.
 
 ## M17 à M18 — Stock avancé et inventaire
