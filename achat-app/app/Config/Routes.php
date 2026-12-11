@@ -130,3 +130,11 @@ $routes->group('achats/paiements-fournisseurs', ['filter' => 'permission:paiemen
     $routes->post('/', 'SupplierPaymentsController::creer');
     $routes->post('(:num)/annuler', 'SupplierPaymentsController::annuler/$1');
 });
+
+$routes->group('achats/retours-fournisseur', ['filter' => 'permission:reception.gerer'], static function (RouteCollection $routes): void {
+    $routes->get('/', 'SupplierReturnsController::index');
+    $routes->get('nouveau', 'SupplierReturnsController::nouveau');
+    $routes->post('/', 'SupplierReturnsController::creer');
+    $routes->get('(:num)', 'SupplierReturnsController::afficher/$1');
+    $routes->post('(:num)/valider', 'SupplierReturnsController::valider/$1');
+});

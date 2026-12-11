@@ -215,7 +215,13 @@ Compte **SERVICE_ACHAT** ou **DEMANDEUR** : menu Paiements inaccessible. L’uti
 
 ## M13 — Retour fournisseur
 
-Tester retour accepté, quarantaine, avoir et mise à jour du stock.
+Compte **MAGASINIER** ou **SERVICE_ACHAT** : menu **Achats → Retours fournisseurs**. Choisir une réception `VALIDEE`, sélectionner une ligne et saisir une quantité retournée.
+
+Retour de 5 sur 55 acceptées : enregistrer puis valider. Résultat attendu : stock diminué de 5, cumul accepté BC diminué de 5 et une sortie liée au retour créée.
+
+Retour supérieur à la quantité acceptée non encore retournée : résultat attendu refus, aucun mouvement de stock. Valider deux fois le même retour : un seul mouvement est créé.
+
+Choisir une facture et valider le retour. Résultat attendu : un avoir fournisseur est créé et le montant est traçable sur la facture. La quarantaine et la libération qualité séparée restent à tester après l’extension qualité M10.6.
 
 ## M14 à M16 — Ventes
 

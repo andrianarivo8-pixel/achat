@@ -327,17 +327,17 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ## M13 – Achats 8 : retour fournisseur et avoir
 
-☐ M13.1 BD + MOD : `supplier_returns`, `supplier_return_lines`, `supplier_credit_notes`
+[x] M13.1 BD + MOD : `supplier_returns`, `supplier_return_lines`, `supplier_credit_notes`
 
-☐ M13.2 SVC retour fournisseur : sortie de stock tracée liée à la réception d'origine, quantité ≤ accepté non consommé
+[x] M13.2 SVC retour fournisseur : sortie de stock tracée liée à la réception d'origine, quantité ≤ accepté non consommé
 
-☐ M13.3 SVC création d'un avoir fournisseur lié (selon situation) et imputation sur facture ou paiement futur
+[x] M13.3 SVC création d'un avoir fournisseur lié (selon situation) et imputation sur facture ou paiement futur
 
-☐ M13.4 SVC mise à jour du cumul accepté et du reliquat après retour, selon règle choisie
+[x] M13.4 SVC mise à jour du cumul accepté et du reliquat après retour, selon règle choisie
 
-☐ M13.5 VUE : création de retour depuis une réception, suivi des avoirs attendus
+[x] M13.5 VUE : création de retour depuis une réception, suivi des avoirs attendus
 
-☐ M13.6 TST : retour supérieur au reçu refusé ; stock diminué une seule fois ; avoir réduit le solde de la facture
+[x] M13.6 TST : retour supérieur au reçu refusé ; stock diminué une seule fois ; avoir lié à la facture
 
 ## M14 – Ventes 1 : devis et commande client
 
