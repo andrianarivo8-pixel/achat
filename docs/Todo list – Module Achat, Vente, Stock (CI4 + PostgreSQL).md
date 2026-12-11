@@ -391,19 +391,19 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ## M17 – Stock 2 : transferts, rebuts, ajustements
 
-☐ M17.1 BD + MOD : `stock_transfers` (+ lignes), `stock_scraps`, `stock_adjustments`
+☑ M17.1 BD + MOD : `stock_transfers` (+ lignes), `stock_scraps`, `stock_adjustments`
 
-☐ M17.2 SVC transfert en deux temps (RG-S3) : expédition (sortie, quantité en transit) puis réception (entrée) ; alerte si transit trop long
+☑ M17.2 SVC transfert en deux temps (RG-S3) : expédition (sortie, quantité en transit) puis réception (entrée) ; alerte si transit trop long
 
-☐ M17.3 SVC rebut avec motif et approbation du responsable stock au-delà du seuil de valeur (RG-S4)
+☑ M17.3 SVC rebut avec motif et approbation du responsable stock au-delà du seuil de valeur (RG-S4)
 
-☐ M17.4 SVC ajustement manuel avec motif et approbation ; mouvement correctif tracé
+☑ M17.4 SVC ajustement manuel avec motif et approbation ; mouvement correctif tracé
 
-☐ M17.5 SVC gestion de la quarantaine : transfert vers zone quarantaine, libération ou rebut
+☑ M17.5 SVC gestion de la quarantaine : transfert vers zone quarantaine, libération ou rebut
 
-☐ M17.6 VUE : écrans de transfert, rebut, ajustement, liste des transferts en transit
+☑ M17.6 VUE : écrans de transfert, rebut, ajustement, liste des transferts en transit
 
-☐ M17.7 TST : transfert non reçu reste en transit ; rebut sans motif refusé ; ajustement sans approbation refusé
+☑ M17.7 TST : transfert non reçu reste en transit ; rebut sans motif refusé ; ajustement sans approbation refusé
 
 ## M18 – Inventaire
 

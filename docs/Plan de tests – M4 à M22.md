@@ -247,9 +247,21 @@ Créer un retour client inférieur ou égal au livré. Résultat attendu : entr�
 
 Avec Commercial : devis, commande, plafond, réservation, livraison partielle, facture sur livré, encaissement, retour et avoir.
 
-## M17 à M18 — Stock avancé et inventaire
+## M17 — Transferts, rebuts, ajustements
 
-Avec Responsable Stock : transfert, rebut, ajustement, inventaire, écart et approbation par un autre utilisateur.
+Compte **MAGASINIER** ou **RESPONSABLE_STOCK**, menu **Stock → Opérations (transferts, rebuts)**.
+
+- Créer un transfert entre deux entrepôts, puis cliquer **Expédier** : statut `EN_TRANSIT`, sortie au dépôt source.
+- Sans réceptionner : le transfert reste `EN_TRANSIT`. Cliquer **Réceptionner** : statut `RECU`, entrée au dépôt destination. Après 24 h, le badge d’alerte apparaît.
+- Avec **RESPONSABLE_STOCK**, créer un rebut avec motif : `BROUILLON`, aucun mouvement avant approbation. Sans motif : refus.
+- Faire approuver par un autre **RESPONSABLE_STOCK** : statut `APPROUVE`, sortie de stock et mouvement tracé. Le créateur ne peut pas s’auto-approuver.
+- Créer un ajustement avec écart et motif : attente d’approbation. Sans motif ou écart nul : refus. Sans approbation : aucun mouvement.
+- Approuver l’ajustement avec un autre responsable : statut `APPROUVE`, entrée si écart positif, sortie si écart négatif.
+- Tester **Quarantaine** : mise en quarantaine, libération et rejet créent les mouvements correspondants.
+
+Résultat attendu : droits respectés, statuts cohérents, stock et historique mis à jour une seule fois.
+
+## M18 — Inventaire
 
 ## M19 à M20 — Notifications et exports
 

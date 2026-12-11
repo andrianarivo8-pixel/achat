@@ -150,6 +150,12 @@ class Services extends BaseService
         return new \App\Services\StockService(db_connect());
     }
 
+    public static function stockOperations(bool $getShared = true): \App\Services\StockOperationsService
+    {
+        if ($getShared) return static::getSharedInstance('stockOperations');
+        return new \App\Services\StockOperationsService(db_connect());
+    }
+
     public static function demandesAchat(bool $getShared = true): \App\Services\PurchaseRequestService
     {
         if ($getShared) return static::getSharedInstance('demandesAchat');

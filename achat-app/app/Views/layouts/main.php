@@ -43,7 +43,7 @@
             ['label' => 'Centres de coût', 'url' => 'referentiels/centres-cout'], ['label' => 'Entrepôts', 'url' => 'referentiels/entrepots'], ['label' => 'Fournisseurs', 'url' => 'referentiels/fournisseurs'], ['label' => 'Clients', 'url' => 'referentiels/clients'],
         ]],
         ['label' => 'Stock', 'url' => site_url('stock'), 'roles' => ['ADMINISTRATEUR', 'SERVICE_ACHAT', 'MAGASINIER', 'COMMERCIAL', 'RESPONSABLE_STOCK'], 'children' => [
-            ['label' => 'Soldes', 'url' => 'stock'], ['label' => 'Mouvements', 'url' => 'stock/mouvements'], ['label' => 'Nouveau mouvement', 'url' => 'stock/mouvement/nouveau', 'roles' => ['MAGASINIER', 'RESPONSABLE_STOCK']],
+            ['label' => 'Soldes', 'url' => 'stock'], ['label' => 'Mouvements', 'url' => 'stock/mouvements'], ['label' => 'Opérations (transferts, rebuts)', 'url' => 'stock/operations', 'roles' => ['MAGASINIER', 'RESPONSABLE_STOCK']], ['label' => 'Nouveau mouvement', 'url' => 'stock/mouvement/nouveau', 'roles' => ['MAGASINIER', 'RESPONSABLE_STOCK']],
         ]],
         ['label' => 'Ventes', 'url' => site_url('ventes/devis'), 'roles' => ['COMMERCIAL', 'FINANCE'], 'children' => [
             ['label' => 'Devis clients', 'url' => 'ventes/devis', 'roles' => ['COMMERCIAL', 'FINANCE']],

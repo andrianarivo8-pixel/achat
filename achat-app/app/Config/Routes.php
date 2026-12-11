@@ -60,6 +60,15 @@ $routes->group('stock', ['filter' => 'permission:stock.consulter'], static funct
     $routes->get('mouvement/nouveau', 'StockController::nouveau', ['filter' => 'permission:stock.sortie']);
     $routes->post('mouvements', 'StockController::enregistrer', ['filter' => 'permission:stock.sortie']);
     $routes->post('mouvements/(:num)/contrepasser', 'StockController::contrepasser/$1', ['filter' => 'permission:stock.sortie']);
+    $routes->get('operations', 'StockOperationsController::index');
+    $routes->post('operations/transfert', 'StockOperationsController::creerTransfert', ['filter' => 'permission:stock.transfert']);
+    $routes->post('operations/transfert/(:num)/expedier', 'StockOperationsController::expedier/$1', ['filter' => 'permission:stock.transfert']);
+    $routes->post('operations/transfert/(:num)/recevoir', 'StockOperationsController::recevoir/$1', ['filter' => 'permission:stock.transfert']);
+    $routes->post('operations/rebut', 'StockOperationsController::creerRebut', ['filter' => 'permission:stock.rebut.demander']);
+    $routes->post('operations/rebut/(:num)/approuver', 'StockOperationsController::approuverRebut/$1', ['filter' => 'permission:stock.rebut.approuver']);
+    $routes->post('operations/ajustement', 'StockOperationsController::creerAjustement', ['filter' => 'permission:stock.ajustement.demander']);
+    $routes->post('operations/ajustement/(:num)/approuver', 'StockOperationsController::approuverAjustement/$1', ['filter' => 'permission:stock.ajustement.approuver']);
+    $routes->post('operations/quarantaine', 'StockOperationsController::quarantaine', ['filter' => 'permission:stock.sortie']);
 });
 
 $routes->group('achats/demandes', ['filter' => 'permission:demande_achat.consulter'], static function (RouteCollection $routes): void {
