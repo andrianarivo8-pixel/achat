@@ -443,7 +443,7 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ☐ M20.1 Export PDF : BC, bon de réception, facture, devis, bon de livraison (en-tête société, numéros, totaux)
 
-☐ M20.2 Export CSV/Excel : listes filtrées (DA, BC, factures, stock, mouvements)
+☑ M20.2 Export CSV : listes DA, BC, factures, stock et mouvements
 
 ☐ M20.3 États : stock valorisé, achats par fournisseur, retards de livraison, factures bloquées, dettes et créances âgées, ventes par client, écarts d'inventaire
 

@@ -44,6 +44,10 @@ $routes->group('notifications', ['filter' => 'auth'], static function (RouteColl
     $routes->get('/', 'NotificationsController::index');
     $routes->post('(:num)/lire', 'NotificationsController::lire/$1');
 });
+$routes->group('rapports', ['filter' => 'auth'], static function (RouteCollection $routes): void {
+    $routes->get('/', 'ReportsController::index');
+    $routes->get('csv', 'ReportsController::csv');
+});
 
 foreach (['unites', 'taux-tva', 'centres-cout', 'entrepots', 'articles', 'fournisseurs', 'clients'] as $typeReferentiel) {
     $routes->group('referentiels/'.$typeReferentiel, ['filter' => 'permission:referentiel.consulter'], static function (RouteCollection $routes) use ($typeReferentiel): void {

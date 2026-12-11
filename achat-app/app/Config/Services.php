@@ -168,6 +168,12 @@ class Services extends BaseService
         return new \App\Services\NotificationService(db_connect());
     }
 
+    public static function reports(bool $getShared = true): \App\Services\ReportService
+    {
+        if ($getShared) return static::getSharedInstance('reports');
+        return new \App\Services\ReportService(db_connect());
+    }
+
     public static function demandesAchat(bool $getShared = true): \App\Services\PurchaseRequestService
     {
         if ($getShared) return static::getSharedInstance('demandesAchat');

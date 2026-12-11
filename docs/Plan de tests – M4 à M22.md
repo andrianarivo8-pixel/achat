@@ -287,7 +287,15 @@ Résultat attendu : notification destinée au bon rôle, dédoublonnée et table
 
 ## M20 — États et exports
 
-Vérifier notifications, compteurs, filtres, exports CSV/PDF et périmètre par rôle.
+Après connexion, ouvrir **États / exports** dans le menu.
+
+- Choisir **Stock valorisé** : la valeur affichée = quantité physique × CMUP.
+- Choisir **DA**, **BC**, **Factures fournisseurs**, **Ventes clients** ou **Mouvements** : la liste correspond aux données présentes.
+- Cliquer **Exporter CSV** : le fichier s’ouvre avec un séparateur `;` et les mêmes lignes que l’écran.
+- Cliquer **Imprimer / PDF** puis choisir « Enregistrer au format PDF » : l’état visible est exporté.
+- Avec plusieurs rôles : seules les données autorisées par les écrans déjà accessibles sont exportées.
+
+Résultat attendu : aucune ligne inventée, colonnes cohérentes et total du stock valorisé égal au total des soldes.
 
 ## M21 — Transverse
 
