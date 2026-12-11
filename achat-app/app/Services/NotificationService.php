@@ -22,7 +22,7 @@ class NotificationService extends BaseService
     public function dashboard(int $userId): array
     {
         $nonLues=$this->db->table('notifications')->where(['destinataire_id'=>$userId,'lue'=>false])->countAllResults();
-        $ruptures=$this->db->query('SELECT s.*,a.code,a.libelle,e.code entrepot_code FROM soldes_stock s JOIN articles a ON a.id=s.article_id JOIN entrepots e ON e.id=s.entrepot_id WHERE s.quantite_physique<=0 OR s.quantite_physique<a.stock_minimum ORDER BY a.code')->getResultArray();
+        $ruptures=$this->db->query('SELECT s.*,a.code,a.libelle,a.stock_minimum,e.code entrepot_code FROM soldes_stock s JOIN articles a ON a.id=s.article_id JOIN entrepots e ON e.id=s.entrepot_id WHERE s.quantite_physique<=0 OR s.quantite_physique<a.stock_minimum ORDER BY a.code')->getResultArray();
         return ['non_lues'=>$nonLues,'ruptures'=>$ruptures];
     }
 }
