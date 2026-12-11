@@ -30,7 +30,7 @@ class DelegationService
 
         $delegataire = $this->utilisateurs->find($delegataireId);
 
-        if ($delegataire === null || ! $delegataire['actif']) {
+        if ($delegataire === null || ! UtilisateurModel::versBool($delegataire['actif'] ?? false)) {
             return ['Le délégataire choisi est introuvable ou désactivé.'];
         }
 

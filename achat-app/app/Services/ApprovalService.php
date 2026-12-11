@@ -14,7 +14,7 @@ class ApprovalService extends BaseService
         if ($this->db->table('approbations')->where(['type_document'=>'OFFRE_FOURNISSEUR','document_id'=>$offreId])->countAllResults() > 0) throw new RuntimeException('Le circuit d’approbation est déjà lancé.');
         $montant = (float) $this->db->query('SELECT COALESCE(SUM(quantite*prix_unitaire),0) total FROM lignes_offre WHERE offre_id=?',[$offreId])->getRow('total');
         $decision = $this->db->table('decisions_choix_offre')->where(['demande_achat_id'=>$daId,'offre_retenue_id'=>$offreId])->orderBy('id','DESC')->get()->getRowArray();
-        $arbitrageDg = !empty($decision['arbitrage_dg_requis']);
+        $arbitrageDg = $this->versBool($decision['arbitrage_dg_requis'] ?? false);
         $seuils = $this->db->table('approval_thresholds')->where('actif',true)->orderBy('niveau')->get()->getResultArray();
         if ($seuils === []) throw new RuntimeException('Aucun seuil d’approbation n’est configuré.');
         $this->transaction(function () use ($seuils,$montant,$offreId,$userId,$arbitrageDg): void {

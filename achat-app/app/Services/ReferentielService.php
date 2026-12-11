@@ -25,7 +25,7 @@ class ReferentielService extends BaseService
     {
         $ligne = $model->find($id);
         if (! $ligne || ! array_key_exists('actif', $ligne)) throw new RuntimeException('Référentiel introuvable.');
-        $model->update($id, ['actif' => ! (bool) $ligne['actif'], 'modifie_le' => date('Y-m-d H:i:s')]);
+        $model->update($id, ['actif' => ! $this->versBool($ligne['actif']), 'modifie_le' => date('Y-m-d H:i:s')]);
     }
 
     public function supprimer(ReferentielModel $model, int $id): void

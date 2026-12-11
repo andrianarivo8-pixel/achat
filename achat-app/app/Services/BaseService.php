@@ -17,6 +17,16 @@ abstract class BaseService
     }
 
     /**
+     * Interprète les booléens renvoyés par PostgreSQL ('t'/'f') ainsi que
+     * les valeurs usuelles (1/0, true/false). `(bool) 'f'` vaudrait `true`,
+     * d'où ce normaliseur.
+     */
+    protected function versBool(mixed $valeur): bool
+    {
+        return in_array($valeur, [true, 1, '1', 't', 'true'], true);
+    }
+
+    /**
      * Exécute une opération métier dans une transaction.
      * Toute exception annule la transaction et est relancée telle quelle.
      *
