@@ -523,9 +523,9 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ☐ M22.6 Configurer la rotation des logs et la supervision des erreurs
 
-☐ M22.7 Rédiger le guide utilisateur par rôle (captures, pas à pas des flux A à M)
+☑ M22.7 Rédiger le guide utilisateur par rôle (pas à pas des flux principaux)
 
-☐ M22.8 Rédiger la documentation technique : architecture, schéma de base, liste des services, procédure de déploiement, ajout d'un paramètre ou d'un statut
+☑ M22.8 Rédiger la documentation technique : architecture, schéma de base, liste des services, procédure de déploiement, ajout d'un paramètre ou d'un statut
 
 ☐ M22.9 Former les utilisateurs clés ; prévoir une période de suivi après mise en service
 

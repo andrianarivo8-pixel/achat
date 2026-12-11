@@ -313,7 +313,15 @@ Résultat attendu : aucun doublon métier, aucune fuite de données, aucun stock
 
 ## M22 — Recette
 
-Rejouer les tests sur base vide, tester migrations `up/down`, sauvegarde/restauration, `.env`, mode production et PHPUnit complet.
+Avec un responsable de chaque rôle, signer la recette des flux A à M et noter les anomalies bloquantes ou majeures.
+
+- Sur une base de recette vide : exécuter les migrations, les seeders de base puis vérifier connexion, rôles, TVA, séquences et paramètres.
+- Tester `migrate:status`, la configuration `.env`, `CI_ENVIRONMENT=production`, `app.baseURL`, HTTPS et le répertoire public.
+- Faire une sauvegarde PostgreSQL, restaurer sur une base distincte et vérifier les tables, rôles et données.
+- Exécuter `vendor/bin/phpunit -c phpunit.dist.xml`; l’absence de pilote de couverture est un avertissement, pas un échec fonctionnel.
+- Vérifier rotation des logs, accès à `writable/`, surveillance des erreurs et procédure de retour arrière.
+
+Résultat attendu : aucune anomalie bloquante, sauvegarde restaurée avec succès, recette signée et version prête à être figée.
 
 ## Validation
 
