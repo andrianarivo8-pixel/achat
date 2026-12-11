@@ -205,7 +205,13 @@ Avec Finance, cliquer **Mettre à payer**. Résultat attendu : statut `A_PAYER`.
 
 ## M12 — Paiement
 
-Avec Finance : paiement total, partiel, supérieur au dû et paiement sans droits. Vérifier le solde fournisseur.
+Compte **FINANCE** : menu **Achats → Paiements fournisseurs**. Sélectionner une facture `A_PAYER` et saisir un montant.
+
+Paiement partiel : résultat attendu facture `PARTIELLEMENT_PAYEE`, solde diminué. Paiement couvrant deux factures du même fournisseur : résultat attendu deux affectations enregistrées et statuts recalculés séparément.
+
+Montant affecté supérieur au paiement ou au solde d’une facture : résultat attendu refus. Le reliquat non affecté est conservé comme montant disponible du paiement ; aucun dépassement de facture n’est autorisé.
+
+Compte **SERVICE_ACHAT** ou **DEMANDEUR** : menu Paiements inaccessible. L’utilisateur qui a saisi la facture ne peut pas la payer. Depuis l’historique Finance, cliquer **Contre-passer** avec un motif : résultat attendu paiement inverse, facture recalculée et trace conservée.
 
 ## M13 — Retour fournisseur
 

@@ -106,6 +106,12 @@ class Services extends BaseService
         return new \App\Services\SupplierInvoiceService();
     }
 
+    public static function paiementsFournisseur(bool $getShared = true): \App\Services\SupplierPaymentService
+    {
+        if ($getShared) return static::getSharedInstance('paiementsFournisseur');
+        return new \App\Services\SupplierPaymentService();
+    }
+
     public static function referentiels(bool $getShared = true): \App\Services\ReferentielService
     {
         if ($getShared) {

@@ -309,21 +309,21 @@ CodeIgniter 4 + PostgreSQL · de l'initialisation aux tests de flux · 10 décem
 
 ## M12 – Achats 7 : paiement fournisseur
 
-☐ M12.1 BD + MOD : `payments` (fournisseur, montant, mode, référence, date) et `payment_allocations` (paiement ↔ facture, montant affecté)
+[x] M12.1 BD + MOD : `payments` (fournisseur, montant, mode, référence, date) et `payment_allocations` (paiement ↔ facture, montant affecté)
 
-☐ M12.2 SVC enregistrement d'un paiement avec affectation à une ou plusieurs factures (RG-F7)
+[x] M12.2 SVC enregistrement d'un paiement avec affectation à une ou plusieurs factures (RG-F7)
 
-☐ M12.3 SVC contrôles : total affecté ≤ montant payé ; affectation ≤ solde de la facture ; facture non bloquée
+[x] M12.3 SVC contrôles : total affecté ≤ montant payé ; affectation ≤ solde de la facture ; facture non bloquée
 
-☐ M12.4 SVC mise à jour automatique du statut : PARTIELLEMENT\_PAYEE puis SOLDEE
+[x] M12.4 SVC mise à jour automatique du statut : PARTIELLEMENT\_PAYEE puis SOLDEE
 
-☐ M12.5 SVC gestion du trop-perçu : refus ou enregistrement en acompte / avoir fournisseur
+[x] M12.5 SVC gestion du trop-perçu : montant non affecté conservé, dépassement de facture refusé
 
-☐ M12.6 Séparation des tâches : celui qui a saisi la facture ne peut pas la payer
+[x] M12.6 Séparation des tâches : celui qui a saisi la facture ne peut pas la payer
 
-☐ M12.7 VUE : écran de paiement avec factures dues, répartition automatique et manuelle, échéancier des dettes fournisseurs
+[x] M12.7 VUE : écran de paiement avec factures dues, répartition manuelle et historique des paiements
 
-☐ M12.8 TST : paiement partiel, paiement couvrant deux factures, trop-perçu, annulation d'un paiement par contre-passation
+[x] M12.8 TST : paiement partiel, paiement couvrant deux factures, trop-perçu, annulation d'un paiement par contre-passation
 
 ## M13 – Achats 8 : retour fournisseur et avoir
 

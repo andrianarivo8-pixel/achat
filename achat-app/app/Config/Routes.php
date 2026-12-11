@@ -123,3 +123,10 @@ $routes->group('achats/factures-fournisseur', ['filter' => 'permission:facture_f
     $routes->post('(:num)/debloquer', 'SupplierInvoicesController::debloquer/$1', ['filter' => 'permission:facture_fournisseur.debloquer']);
     $routes->post('(:num)/a-payer', 'SupplierInvoicesController::payer/$1', ['filter' => 'permission:facture_fournisseur.valider']);
 });
+
+$routes->group('achats/paiements-fournisseurs', ['filter' => 'permission:paiement.fournisseur.executer'], static function (RouteCollection $routes): void {
+    $routes->get('/', 'SupplierPaymentsController::index');
+    $routes->get('nouveau', 'SupplierPaymentsController::nouveau');
+    $routes->post('/', 'SupplierPaymentsController::creer');
+    $routes->post('(:num)/annuler', 'SupplierPaymentsController::annuler/$1');
+});
